@@ -5,12 +5,16 @@
  *
  * Run: node setup-orchestrator-v2.js
  */
+require('dotenv').config();
 const axios = require('axios');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const ORCHESTRATOR_URL = 'http://localhost:8081/api/v1';
+const ORCHESTRATOR_BASE = (process.env.CONTROL_PLANE_URL || process.env.ORCHESTRATOR_URL || 'http://localhost:8081')
+  .replace(/\/api\/v1\/?$/, '')
+  .replace(/\/+$/, '');
+const ORCHESTRATOR_URL = `${ORCHESTRATOR_BASE}/api/v1`;
 const PLATFORM_TENANT_ID = process.env.PLATFORM_TENANT_ID || '11111111-1111-1111-1111-111111111111';
 const NAMESPACE_KEY = process.env.PLATFORM_NAMESPACE_KEY || (PLATFORM_TENANT_ID === '11111111-1111-1111-1111-111111111111' ? 'shopsphere-alpha' : 'shopsphere');
 

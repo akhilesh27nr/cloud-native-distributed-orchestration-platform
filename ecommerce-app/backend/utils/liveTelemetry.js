@@ -1,10 +1,25 @@
 const axios = require('axios');
+const fs = require('fs');
+const path = require('path');
 
-const ORCHESTRATOR_URL = process.env.ORCHESTRATOR_URL || 'http://localhost:8081';
+const ORCHESTRATOR_URL =
+  process.env.CONTROL_PLANE_URL || process.env.ORCHESTRATOR_URL || 'http://localhost:8081';
 const PLATFORM_TENANT_ID =
   process.env.PLATFORM_TENANT_ID || process.env.ORCHESTRATOR_TENANT_ID || '11111111-1111-1111-1111-111111111111';
-const PLATFORM_NAMESPACE_ID =
-  process.env.PLATFORM_NAMESPACE_ID || 'e1463ca9-80c4-432a-ac7f-805c5a19abb4';
+const DEFAULT_NAMESPACE_FALLBACK = '44444444-4444-4444-4444-444444444444';
+
+function resolveNamespaceId() {
+  try {
+    const cfgPath = path.join(__dirname, '..', 'orchestrator-config.json');
+    if (fs.existsSync(cfgPath)) {
+      const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      if (cfg && cfg.namespaceId) return cfg.namespaceId;
+    }
+  } catch (e) {}
+  return process.env.PLATFORM_NAMESPACE_ID || DEFAULT_NAMESPACE_FALLBACK;
+}
+
+const PLATFORM_NAMESPACE_ID = resolveNamespaceId();
 
 function parseUserAgent(ua = '') {
   const str = String(ua || '');
@@ -144,12 +159,16 @@ function touchCustomerSession(db, { sessionId, tenantId, customerId = null, curr
 
 function publishToControlPlaneSse(eventPayload, correlationId = 'N/A') {
   if (!eventPayload) return;
+  const resolvedNamespaceId =
+    eventPayload.namespaceId && eventPayload.namespaceId !== DEFAULT_NAMESPACE_FALLBACK
+      ? eventPayload.namespaceId
+      : resolveNamespaceId();
   const flatEvent = {
     sourceApplication: 'SHOPSPHERE',
-    namespaceId: PLATFORM_NAMESPACE_ID,
     tenantId: PLATFORM_TENANT_ID,
     timestamp: new Date().toISOString(),
     ...eventPayload,
+    namespaceId: resolvedNamespaceId,
   };
 
   Promise.resolve(

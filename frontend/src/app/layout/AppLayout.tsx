@@ -24,6 +24,7 @@ export function AppLayout() {
   const [namespaces, setNamespaces] = useState<{id: string, key?: string, name: string}[]>([]);
   const [namespacesLoading, setNamespacesLoading] = useState(true);
   const [tenants, setTenants] = useState<Tenant[]>([]);
+  const autoPreferredShopRef = React.useRef(false);
 
   const env = import.meta.env.VITE_ENVIRONMENT || 'production';
 
@@ -43,11 +44,19 @@ export function AppLayout() {
         setNamespaces(nsList);
 
         if (nsList.length > 0) {
+          const shopNs = nsList.find((n: any) => n.key === 'shopsphere-alpha' || n.name === 'ShopSphere Namespace');
           const currentMatches = namespaceId && nsList.find((n: any) => n.id === namespaceId);
           if (!currentMatches) {
-            const shopNs = nsList.find((n: any) => n.key === 'shopsphere-alpha' || n.name === 'ShopSphere Namespace');
             setNamespaceId((shopNs || nsList[0]).id);
+          } else if (
+            !autoPreferredShopRef.current &&
+            shopNs &&
+            namespaceId === '44444444-4444-4444-4444-444444444444' &&
+            shopNs.id !== namespaceId
+          ) {
+            setNamespaceId(shopNs.id);
           }
+          autoPreferredShopRef.current = true;
         }
 
         if (tenRes && tenRes.items) {
@@ -88,6 +97,7 @@ export function AppLayout() {
   };
 
   const handleNamespaceChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    autoPreferredShopRef.current = true;
     const newNamespace = e.target.value;
     setNamespaceId(newNamespace);
     queryClient.invalidateQueries(); // Clear cache on namespace change

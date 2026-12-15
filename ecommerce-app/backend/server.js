@@ -19,8 +19,8 @@ const https = require('https');
 const app = express();
 const PORT = process.env.PORT || 3001;
 const ORCHESTRATOR_URL = process.env.CONTROL_PLANE_URL || process.env.ORCHESTRATOR_URL || 'http://localhost:8081';
-const PLATFORM_TENANT_ID = process.env.PLATFORM_TENANT_ID || '00000000-0000-0000-0000-000000000001';
-const PLATFORM_NAMESPACE_ID = process.env.PLATFORM_NAMESPACE_ID || 'afcd4bb1-cc15-4d99-ac8b-b247a4ccf7b0';
+const PLATFORM_TENANT_ID = process.env.PLATFORM_TENANT_ID || '11111111-1111-1111-1111-111111111111';
+const PLATFORM_NAMESPACE_ID = process.env.PLATFORM_NAMESPACE_ID || '44444444-4444-4444-4444-444444444444';
 
 const allowedCorsOrigins = new Set([
   'http://localhost:5173',

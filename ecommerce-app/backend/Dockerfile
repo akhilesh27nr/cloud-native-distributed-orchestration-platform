@@ -7,7 +7,8 @@ RUN apk add --no-cache python3 make g++ && \
     npm ci --omit=dev
 
 COPY . .
+RUN sed -i 's/\r$//' docker-entrypoint.sh && chmod +x docker-entrypoint.sh
 
 EXPOSE 3001
 
-CMD ["node", "server.js"]
+CMD ["sh", "/app/docker-entrypoint.sh"]

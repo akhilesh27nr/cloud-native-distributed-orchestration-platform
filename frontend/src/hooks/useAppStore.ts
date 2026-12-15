@@ -24,7 +24,7 @@ interface AppState {
 export const DEFAULT_PLATFORM_TENANT_ID =
   import.meta.env.VITE_PLATFORM_TENANT_ID || '11111111-1111-1111-1111-111111111111';
 export const DEFAULT_PLATFORM_NAMESPACE_ID =
-  import.meta.env.VITE_PLATFORM_NAMESPACE_ID || 'e1463ca9-80c4-432a-ac7f-805c5a19abb4';
+  import.meta.env.VITE_PLATFORM_NAMESPACE_ID || '44444444-4444-4444-4444-444444444444';
 
 export const useAppStore = create<AppState>()(
   persist(
