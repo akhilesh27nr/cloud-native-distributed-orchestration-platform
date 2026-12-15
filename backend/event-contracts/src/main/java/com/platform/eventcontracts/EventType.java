@@ -1,0 +1,51 @@
+package com.platform.eventcontracts;
+
+public enum EventType {
+    // Session lifecycle
+    SESSION_CREATED,
+    SESSION_RESTORED,
+    SESSION_ACTIVITY_UPDATED,
+    USER_LOGGED_IN,
+    USER_LOGGED_OUT,
+    
+    // Navigation
+    HOMEPAGE_VIEWED,
+    CATEGORY_VIEWED,
+    SEARCH_PAGE_VIEWED,
+    
+    // Products
+    PRODUCT_SEARCHED,
+    PRODUCT_VIEWED,
+    PRODUCT_LISTED,
+    
+    // Cart
+    PRODUCT_ADDED_TO_CART,
+    PRODUCT_REMOVED_FROM_CART,
+    PRODUCT_QUANTITY_CHANGED,
+    CART_QUANTITY_UPDATED,
+    CART_VIEWED,
+    CART_CLEARED,
+    
+    // Checkout
+    CHECKOUT_STARTED,
+    CHECKOUT_STEP_CHANGED,
+    CHECKOUT_ABANDONED,
+    CHECKOUT_SUBMITTED,
+    
+    // Orders
+    ORDER_SUBMITTED,
+    ORDER_CREATED,
+    ORDER_VALIDATED,
+    ORDER_STATUS_UPDATED,
+    ORDER_PAYMENT_COMPLETED,
+    ORDER_DISPATCHED,
+    ORDER_DELIVERED,
+    ORDER_COMPLETED,
+    ORDER_FAILED,
+    ORDER_CANCELLED,
+    
+    // Backend/System specific (if any)
+    TASK_DISPATCH,
+    WORKFLOW_STARTED,
+    WORKFLOW_COMPLETED
+}

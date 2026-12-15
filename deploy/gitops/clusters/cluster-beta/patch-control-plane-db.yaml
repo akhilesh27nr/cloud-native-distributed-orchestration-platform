@@ -1,0 +1,10 @@
+apiVersion: helm.toolkit.fluxcd.io/v2beta1
+kind: HelmRelease
+metadata:
+  name: control-plane
+  namespace: platform
+spec:
+  values:
+    env:
+      - name: SPRING_DATASOURCE_URL
+        value: jdbc:postgresql://postgres-beta:5433/platform_beta

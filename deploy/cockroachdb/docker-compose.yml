@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  roach-1:
+    image: cockroachdb/cockroach:v23.1.14
+    container_name: roach-1
+    command: start --insecure --join=roach-1,roach-2,roach-3 --listen-addr=roach-1:26257 --advertise-addr=roach-1:26257 --max-sql-memory=.25 --cache=.25
+    ports:
+      - "26257:26257"
+      - "18081:8080"
+    volumes:
+      - roach1_data:/cockroach/cockroach-data
+
+  roach-2:
+    image: cockroachdb/cockroach:v23.1.14
+    container_name: roach-2
+    command: start --insecure --join=roach-1,roach-2,roach-3 --listen-addr=roach-2:26257 --advertise-addr=roach-2:26257 --max-sql-memory=.25 --cache=.25
+    ports:
+      - "26258:26257"
+      - "18082:8080"
+    volumes:
+      - roach2_data:/cockroach/cockroach-data
+
+  roach-3:
+    image: cockroachdb/cockroach:v23.1.14
+    container_name: roach-3
+    command: start --insecure --join=roach-1,roach-2,roach-3 --listen-addr=roach-3:26257 --advertise-addr=roach-3:26257 --max-sql-memory=.25 --cache=.25
+    ports:
+      - "26259:26257"
+      - "18083:8080"
+    volumes:
+      - roach3_data:/cockroach/cockroach-data
+
+  roach-init:
+    image: cockroachdb/cockroach:v23.1.14
+    container_name: roach-init
+    depends_on:
+      - roach-1
+      - roach-2
+      - roach-3
+    command: init --insecure --host=roach-1:26257
+
+volumes:
+  roach1_data:
+  roach2_data:
+  roach3_data:

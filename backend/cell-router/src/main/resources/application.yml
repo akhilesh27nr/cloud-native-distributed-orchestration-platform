@@ -1,0 +1,18 @@
+server:
+  port: ${CELL_ROUTER_PORT:8083}
+
+spring:
+  application:
+    name: cell-router
+  data:
+    redis:
+      host: ${REDIS_HOST:${SPRING_REDIS_HOST:localhost}}
+      port: ${REDIS_PORT:${SPRING_REDIS_PORT:6379}}
+      password: ${REDIS_PASSWORD:${SPRING_REDIS_PASSWORD:localdevpassword}}
+
+platform:
+  cell-router:
+    default-cell-id: ${DEFAULT_CELL_ID:cell-alpha}
+    default-cell-url: ${CELL_ALPHA_URL:http://localhost:8081}
+    redis-routing-ttl-seconds: ${CELL_ROUTING_TTL_SECONDS:300}
+    admin-secret: ${CELL_ROUTER_ADMIN_SECRET:}

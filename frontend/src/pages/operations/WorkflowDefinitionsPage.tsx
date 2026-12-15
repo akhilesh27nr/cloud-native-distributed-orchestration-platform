@@ -1,0 +1,152 @@
+import React, { useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiClient } from '../../api/client';
+import { fetchWorkflowVersions, updateWorkflowVersionStatus } from '../../api/workflows';
+import type { WorkflowDefinitionVersion } from '../../api/workflows';
+import { Workflow, GitBranch, History, Archive, Eye } from 'lucide-react';
+import { RequireRole } from '../../components/auth/RequireRole';
+import { useAppStore } from '../../hooks/useAppStore';
+
+export function WorkflowDefinitionsPage() {
+  const { namespaceId } = useAppStore();
+  const [selectedWorkflow, setSelectedWorkflow] = useState<string | null>(null);
+
+  const { data: workflows, isLoading } = useQuery({
+    queryKey: ['workflow-definitions', namespaceId],
+    queryFn: async () => {
+      if (!namespaceId) return { items: [] };
+      const { data } = await apiClient.get('/v1/workflows', { params: { namespaceId } });
+      return data;
+    },
+    enabled: !!namespaceId
+  });
+
+  const { data: versions, isLoading: versionsLoading } = useQuery({
+    queryKey: ['workflow-versions', selectedWorkflow],
+    queryFn: () => fetchWorkflowVersions(selectedWorkflow!),
+    enabled: !!selectedWorkflow
+  });
+
+  const queryClient = useQueryClient();
+
+  const activateMutation = useMutation({
+    mutationFn: (versionId: string) => updateWorkflowVersionStatus(selectedWorkflow!, versionId, 'ACTIVE'),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['workflow-versions', selectedWorkflow] });
+      queryClient.invalidateQueries({ queryKey: ['workflow-definitions', namespaceId] });
+    }
+  });
+
+  return (
+    <RequireRole roles={['PLATFORM_ADMIN', 'OPERATOR']}>
+      <div className="flex flex-col h-full gap-6 text-slate-200">
+        <div className="flex items-center gap-3">
+          <GitBranch className="text-emerald-400" size={28} />
+          <h1 className="text-2xl font-bold">Workflow Definitions & Versions</h1>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-full min-h-[500px]">
+          {/* Left Panel: Workflow Definitions */}
+          <div className="border border-slate-700 bg-slate-800 rounded-xl shadow-lg flex flex-col">
+            <div className="p-4 bg-slate-900 border-b border-slate-700">
+              <h2 className="font-semibold flex items-center gap-2">
+                <Workflow size={18} /> Registered Workflows
+              </h2>
+            </div>
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
+              {!namespaceId ? (
+                <div className="text-center text-amber-500 py-8">Please select a namespace first.</div>
+              ) : isLoading ? (
+                <div className="text-center text-slate-500 py-8">Loading workflows...</div>
+              ) : workflows?.items.length === 0 ? (
+                <div className="text-center text-slate-500 py-8">No workflows found.</div>
+              ) : (
+                <div className="space-y-2">
+                  {workflows?.items.map((wf: any) => (
+                    <div 
+                      key={wf.id} 
+                      onClick={() => setSelectedWorkflow(wf.id)}
+                      className={`p-3 border rounded-lg cursor-pointer transition-colors ${
+                        selectedWorkflow === wf.id 
+                          ? 'bg-emerald-500/20 border-emerald-500/50' 
+                          : 'bg-slate-900 border-slate-700 hover:bg-slate-700/50'
+                      }`}
+                    >
+                      <h3 className="font-bold text-slate-200">{wf.name || wf.workflowKey}</h3>
+                      <p className="text-xs text-slate-400 mb-2">{wf.description || 'No description'}</p>
+                      <div className="flex gap-3 text-xs">
+                        <span className="bg-slate-800 px-2 py-0.5 rounded border border-slate-600">Key: {wf.workflowKey}</span>
+                        {wf.currentVersion && (
+                          <span className="bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold">v{wf.currentVersion.versionNumber} (Active)</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Panel: Versions */}
+          <div className="border border-slate-700 bg-slate-800 rounded-xl shadow-lg flex flex-col">
+            <div className="p-4 bg-slate-900 border-b border-slate-700">
+              <h2 className="font-semibold flex items-center gap-2">
+                <History size={18} /> Version History
+              </h2>
+            </div>
+            <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
+              {!selectedWorkflow ? (
+                <div className="text-center text-slate-500 py-8">Select a workflow to view its versions.</div>
+              ) : versionsLoading ? (
+                <div className="text-center text-slate-500 py-8">Loading versions...</div>
+              ) : versions?.length === 0 ? (
+                <div className="text-center text-slate-500 py-8">No versions found.</div>
+              ) : (
+                <div className="space-y-4">
+                  {versions?.sort((a: any, b: any) => b.versionNumber - a.versionNumber).map((ver: WorkflowDefinitionVersion, idx: number) => {
+                    const isActive = ver.status === 'ACTIVE';
+                    return (
+                    <div key={ver.id} className="relative pl-6 pb-4 border-l-2 border-slate-700 last:border-0 last:pb-0">
+                      <div className={`absolute -left-[9px] top-0 w-4 h-4 rounded-full border-2 ${
+                        isActive ? 'bg-emerald-500 border-slate-900' : 'bg-slate-700 border-slate-900'
+                      }`} />
+                      
+                      <div className="bg-slate-900 border border-slate-700 rounded-lg p-3">
+                        <div className="flex justify-between items-start mb-2">
+                          <h4 className="font-bold text-slate-200">Version {ver.versionNumber}</h4>
+                          <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                            isActive ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-500/20 text-slate-400'
+                          }`}>
+                            {ver.status || (idx === 0 ? 'ACTIVE' : 'DEPRECATED')}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs text-slate-400 mb-3">
+                          <div><span className="font-semibold text-slate-300">Failure Strategy:</span> {ver.failureStrategy}</div>
+                          <div><span className="font-semibold text-slate-300">Created By:</span> {ver.createdBy}</div>
+                          <div><span className="font-semibold text-slate-300">Created At:</span> {new Date(ver.createdAt).toLocaleString()}</div>
+                        </div>
+                        <div className="flex gap-2">
+                          <button className="flex-1 bg-slate-800 hover:bg-slate-700 py-1.5 rounded text-xs font-semibold border border-slate-600 transition-colors">
+                            <Eye size={14} className="inline mr-1" /> View Definition
+                          </button>
+                          {!isActive && (
+                            <button 
+                              disabled={activateMutation.isPending}
+                              onClick={() => activateMutation.mutate(ver.id)}
+                              className="flex-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 py-1.5 rounded text-xs font-semibold border border-amber-500/30 transition-colors">
+                              Rollback to v{ver.versionNumber}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )})}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </RequireRole>
+  );
+}

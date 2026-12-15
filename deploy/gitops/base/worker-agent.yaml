@@ -1,0 +1,18 @@
+apiVersion: helm.toolkit.fluxcd.io/v2beta1
+kind: HelmRelease
+metadata:
+  name: worker-agent
+  namespace: platform
+spec:
+  interval: 5m
+  chart:
+    spec:
+      chart: ./deploy/helm/worker-agent
+      sourceRef:
+        kind: GitRepository
+        name: platform-repo
+  values:
+    replicaCount: 3
+    image:
+      repository: myregistry/worker-agent
+      tag: latest

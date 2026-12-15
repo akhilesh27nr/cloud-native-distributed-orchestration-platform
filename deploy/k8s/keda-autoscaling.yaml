@@ -1,0 +1,21 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: platform-worker-scaledobject
+  namespace: platform
+spec:
+  scaleTargetRef:
+    name: platform-worker
+  minReplicaCount: 2
+  maxReplicaCount: 100
+  pollingInterval: 15
+  cooldownPeriod: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-server.monitoring.svc.cluster.local:9090
+        # Target 50 pending messages per pod (assuming maxConcurrency=10 per pod, 
+        # this represents a queue depth of 5 tasks per slot before scaling out).
+        threshold: '50'
+        # Query total pending messages across all sharded queues for standard priority workers
+        query: sum(rabbitmq_queue_messages_ready{queue=~"queue\\.task\\.delivery\\..*"})

@@ -1,0 +1,103 @@
+{
+  "id": "platform-realm",
+  "realm": "platform-realm",
+  "enabled": true,
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@platform.com",
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "PLATFORM_ADMIN",
+        "OPERATOR",
+        "VIEWER"
+      ]
+    },
+    {
+      "username": "operator",
+      "enabled": true,
+      "email": "operator@platform.com",
+      "firstName": "Task",
+      "lastName": "Operator",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "operator",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "OPERATOR",
+        "VIEWER"
+      ]
+    },
+    {
+      "username": "viewer",
+      "enabled": true,
+      "email": "viewer@platform.com",
+      "firstName": "Dashboard",
+      "lastName": "Viewer",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "viewer",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "VIEWER"
+      ]
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "PLATFORM_ADMIN",
+        "description": "Full access to administer platform, workers, and audit"
+      },
+      {
+        "name": "OPERATOR",
+        "description": "Access to submit, retry, cancel tasks and manage workflows"
+      },
+      {
+        "name": "VIEWER",
+        "description": "Read-only access to monitoring views"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "platform-frontend",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "http://localhost:80/*",
+        "*"
+      ],
+      "webOrigins": [
+        "*"
+      ],
+      "baseUrl": "http://localhost:5173",
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "email"
+      ]
+    }
+  ]
+}

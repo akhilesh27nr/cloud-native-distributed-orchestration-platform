@@ -1,0 +1,17 @@
+replicaCount: 3
+
+patroni:
+  clusterName: "platform-pg"
+  bootstrap:
+    dcs:
+      postgresql:
+        use_pg_rewind: true
+        parameters:
+          synchronous_commit: "on"
+          max_connections: 500
+
+pgbouncer:
+  enabled: true
+  poolMode: transaction
+  maxClientConn: 1000
+  defaultPoolSize: 20

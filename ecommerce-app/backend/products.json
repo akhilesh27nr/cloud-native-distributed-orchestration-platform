@@ -1,0 +1,5736 @@
+[
+  {
+    "id": "prod_1",
+    "slug": "nike-mobiles-item-1",
+    "name": "Nike Premium Mobiles Item 1",
+    "brand": "Nike",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Mobiles Item 1. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/motorcycle/generic-motorcycle/1.webp"
+    ],
+    "price": 23149,
+    "originalPrice": 23865,
+    "discountPercentage": 3,
+    "rating": "3.4",
+    "reviewCount": 350,
+    "stock": 55,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_2",
+    "slug": "philips-mobiles-item-2",
+    "name": "Philips Premium Mobiles Item 2",
+    "brand": "Philips",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Mobiles Item 2. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/motorcycle/generic-motorcycle/4.webp"
+    ],
+    "price": 40910,
+    "originalPrice": 41324,
+    "discountPercentage": 1,
+    "rating": "3.8",
+    "reviewCount": 10,
+    "stock": 36,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_3",
+    "slug": "nike-mobiles-item-3",
+    "name": "Nike Premium Mobiles Item 3",
+    "brand": "Nike",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Mobiles Item 3. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sports-accessories/baseball-ball/1.webp"
+    ],
+    "price": 39738,
+    "originalPrice": 50302,
+    "discountPercentage": 21,
+    "rating": "3.8",
+    "reviewCount": 822,
+    "stock": 43,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_4",
+    "slug": "sony-mobiles-item-4",
+    "name": "Sony Premium Mobiles Item 4",
+    "brand": "Sony",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Mobiles Item 4. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sports-accessories/basketball/1.webp"
+    ],
+    "price": 26512,
+    "originalPrice": 38424,
+    "discountPercentage": 31,
+    "rating": "4.6",
+    "reviewCount": 388,
+    "stock": 81,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_5",
+    "slug": "philips-mobiles-item-5",
+    "name": "Philips Premium Mobiles Item 5",
+    "brand": "Philips",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Mobiles Item 5. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+    ],
+    "price": 43928,
+    "originalPrice": 43928,
+    "discountPercentage": 0,
+    "rating": "3.8",
+    "reviewCount": 871,
+    "stock": 46,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_6",
+    "slug": "sony-mobiles-item-6",
+    "name": "Sony Premium Mobiles Item 6",
+    "brand": "Sony",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Mobiles Item 6. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp"
+    ],
+    "price": 28531,
+    "originalPrice": 50056,
+    "discountPercentage": 43,
+    "rating": "4.6",
+    "reviewCount": 698,
+    "stock": 40,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_7",
+    "slug": "lg-mobiles-item-7",
+    "name": "LG Premium Mobiles Item 7",
+    "brand": "LG",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Mobiles Item 7. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp"
+    ],
+    "price": 7729,
+    "originalPrice": 11711,
+    "discountPercentage": 34,
+    "rating": "4.1",
+    "reviewCount": 721,
+    "stock": 45,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_8",
+    "slug": "sony-mobiles-item-8",
+    "name": "Sony Premium Mobiles Item 8",
+    "brand": "Sony",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Mobiles Item 8. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp"
+    ],
+    "price": 8798,
+    "originalPrice": 9165,
+    "discountPercentage": 4,
+    "rating": "4.0",
+    "reviewCount": 103,
+    "stock": 72,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_9",
+    "slug": "philips-mobiles-item-9",
+    "name": "Philips Premium Mobiles Item 9",
+    "brand": "Philips",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Mobiles Item 9. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/1.webp"
+    ],
+    "price": 9948,
+    "originalPrice": 15305,
+    "discountPercentage": 35,
+    "rating": "4.9",
+    "reviewCount": 411,
+    "stock": 54,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_10",
+    "slug": "nivea-mobiles-item-10",
+    "name": "Nivea Premium Mobiles Item 10",
+    "brand": "Nivea",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Mobiles Item 10. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/2.webp"
+    ],
+    "price": 21309,
+    "originalPrice": 22197,
+    "discountPercentage": 4,
+    "rating": "4.7",
+    "reviewCount": 288,
+    "stock": 72,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_11",
+    "slug": "apple-mobiles-item-11",
+    "name": "Apple Premium Mobiles Item 11",
+    "brand": "Apple",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Mobiles Item 11. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sunglasses/classic-sun-glasses/1.webp"
+    ],
+    "price": 7733,
+    "originalPrice": 12084,
+    "discountPercentage": 36,
+    "rating": "4.4",
+    "reviewCount": 396,
+    "stock": 84,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_12",
+    "slug": "puma-mobiles-item-12",
+    "name": "Puma Premium Mobiles Item 12",
+    "brand": "Puma",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Mobiles Item 12. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-bags/heshe-women's-leather-bag/1.webp"
+    ],
+    "price": 6180,
+    "originalPrice": 10843,
+    "discountPercentage": 43,
+    "rating": "3.1",
+    "reviewCount": 345,
+    "stock": 38,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_13",
+    "slug": "sony-mobiles-item-13",
+    "name": "Sony Premium Mobiles Item 13",
+    "brand": "Sony",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Mobiles Item 13. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/black-women's-gown/4.webp"
+    ],
+    "price": 32689,
+    "originalPrice": 40357,
+    "discountPercentage": 19,
+    "rating": "3.9",
+    "reviewCount": 775,
+    "stock": 3,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_14",
+    "slug": "nivea-mobiles-item-14",
+    "name": "Nivea Premium Mobiles Item 14",
+    "brand": "Nivea",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Mobiles Item 14. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/corset-leather-with-skirt/1.webp"
+    ],
+    "price": 18670,
+    "originalPrice": 20076,
+    "discountPercentage": 7,
+    "rating": "3.4",
+    "reviewCount": 547,
+    "stock": 82,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_15",
+    "slug": "puma-mobiles-item-15",
+    "name": "Puma Premium Mobiles Item 15",
+    "brand": "Puma",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Mobiles Item 15. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 26133,
+    "originalPrice": 46667,
+    "discountPercentage": 44,
+    "rating": "4.3",
+    "reviewCount": 369,
+    "stock": 48,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_16",
+    "slug": "l'oreal-mobiles-item-16",
+    "name": "L'Oreal Premium Mobiles Item 16",
+    "brand": "L'Oreal",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Mobiles Item 16. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 34800,
+    "originalPrice": 36251,
+    "discountPercentage": 4,
+    "rating": "4.6",
+    "reviewCount": 947,
+    "stock": 65,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_17",
+    "slug": "nike-mobiles-item-17",
+    "name": "Nike Premium Mobiles Item 17",
+    "brand": "Nike",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Mobiles Item 17. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/apple/1.webp"
+    ],
+    "price": 23615,
+    "originalPrice": 24858,
+    "discountPercentage": 5,
+    "rating": "4.8",
+    "reviewCount": 74,
+    "stock": 9,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_18",
+    "slug": "sony-mobiles-item-18",
+    "name": "Sony Premium Mobiles Item 18",
+    "brand": "Sony",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Mobiles Item 18. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/beef-steak/1.webp"
+    ],
+    "price": 25484,
+    "originalPrice": 25742,
+    "discountPercentage": 1,
+    "rating": "3.4",
+    "reviewCount": 725,
+    "stock": 68,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_19",
+    "slug": "sony-mobiles-item-19",
+    "name": "Sony Premium Mobiles Item 19",
+    "brand": "Sony",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Mobiles Item 19. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/cat-food/1.webp"
+    ],
+    "price": 19054,
+    "originalPrice": 20271,
+    "discountPercentage": 6,
+    "rating": "3.7",
+    "reviewCount": 546,
+    "stock": 67,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_20",
+    "slug": "lg-mobiles-item-20",
+    "name": "LG Premium Mobiles Item 20",
+    "brand": "LG",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Mobiles Item 20. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/chicken-meat/1.webp"
+    ],
+    "price": 18643,
+    "originalPrice": 28248,
+    "discountPercentage": 34,
+    "rating": "4.5",
+    "reviewCount": 166,
+    "stock": 47,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_21",
+    "slug": "l'oreal-mobiles-item-21",
+    "name": "L'Oreal Premium Mobiles Item 21",
+    "brand": "L'Oreal",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Mobiles Item 21. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/chicken-meat/2.webp"
+    ],
+    "price": 36424,
+    "originalPrice": 41391,
+    "discountPercentage": 12,
+    "rating": "3.4",
+    "reviewCount": 9,
+    "stock": 34,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_22",
+    "slug": "lg-mobiles-item-22",
+    "name": "LG Premium Mobiles Item 22",
+    "brand": "LG",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Mobiles Item 22. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/cooking-oil/1.webp"
+    ],
+    "price": 5568,
+    "originalPrice": 7843,
+    "discountPercentage": 29,
+    "rating": "4.1",
+    "reviewCount": 629,
+    "stock": 49,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_23",
+    "slug": "samsung-mobiles-item-23",
+    "name": "Samsung Premium Mobiles Item 23",
+    "brand": "Samsung",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Mobiles Item 23. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+    ],
+    "price": 1403,
+    "originalPrice": 1733,
+    "discountPercentage": 19,
+    "rating": "4.7",
+    "reviewCount": 268,
+    "stock": 65,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_24",
+    "slug": "nike-mobiles-item-24",
+    "name": "Nike Premium Mobiles Item 24",
+    "brand": "Nike",
+    "category": "Mobiles",
+    "subcategory": "Mobiles Accessories",
+    "shortDescription": "A premium mobiles item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Mobiles Item 24. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/motorcycle/generic-motorcycle/1.webp"
+    ],
+    "price": 10256,
+    "originalPrice": 14865,
+    "discountPercentage": 31,
+    "rating": "3.4",
+    "reviewCount": 931,
+    "stock": 35,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_25",
+    "slug": "sony-electronics-item-1",
+    "name": "Sony Premium Electronics Item 1",
+    "brand": "Sony",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Electronics Item 1. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 6657,
+    "originalPrice": 10242,
+    "discountPercentage": 35,
+    "rating": "3.8",
+    "reviewCount": 499,
+    "stock": 72,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_26",
+    "slug": "nivea-electronics-item-2",
+    "name": "Nivea Premium Electronics Item 2",
+    "brand": "Nivea",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Electronics Item 2. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 17122,
+    "originalPrice": 27617,
+    "discountPercentage": 38,
+    "rating": "4.0",
+    "reviewCount": 309,
+    "stock": 67,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_27",
+    "slug": "sony-electronics-item-3",
+    "name": "Sony Premium Electronics Item 3",
+    "brand": "Sony",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Electronics Item 3. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 19877,
+    "originalPrice": 24847,
+    "discountPercentage": 20,
+    "rating": "3.2",
+    "reviewCount": 356,
+    "stock": 98,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_28",
+    "slug": "philips-electronics-item-4",
+    "name": "Philips Premium Electronics Item 4",
+    "brand": "Philips",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Electronics Item 4. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 14913,
+    "originalPrice": 20429,
+    "discountPercentage": 27,
+    "rating": "4.4",
+    "reviewCount": 140,
+    "stock": 30,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_29",
+    "slug": "apple-electronics-item-5",
+    "name": "Apple Premium Electronics Item 5",
+    "brand": "Apple",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Electronics Item 5. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 6209,
+    "originalPrice": 6606,
+    "discountPercentage": 6,
+    "rating": "4.4",
+    "reviewCount": 889,
+    "stock": 17,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_30",
+    "slug": "puma-electronics-item-6",
+    "name": "Puma Premium Electronics Item 6",
+    "brand": "Puma",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Electronics Item 6. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 16680,
+    "originalPrice": 20850,
+    "discountPercentage": 20,
+    "rating": "4.8",
+    "reviewCount": 124,
+    "stock": 78,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_31",
+    "slug": "nivea-electronics-item-7",
+    "name": "Nivea Premium Electronics Item 7",
+    "brand": "Nivea",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Electronics Item 7. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 4490,
+    "originalPrice": 8164,
+    "discountPercentage": 45,
+    "rating": "3.1",
+    "reviewCount": 999,
+    "stock": 22,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_32",
+    "slug": "adidas-electronics-item-8",
+    "name": "Adidas Premium Electronics Item 8",
+    "brand": "Adidas",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Adidas.",
+    "fullDescription": "This is a highly detailed description for the Adidas Premium Electronics Item 8. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 14803,
+    "originalPrice": 19738,
+    "discountPercentage": 25,
+    "rating": "4.3",
+    "reviewCount": 684,
+    "stock": 5,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_33",
+    "slug": "adidas-electronics-item-9",
+    "name": "Adidas Premium Electronics Item 9",
+    "brand": "Adidas",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Adidas.",
+    "fullDescription": "This is a highly detailed description for the Adidas Premium Electronics Item 9. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 25363,
+    "originalPrice": 31704,
+    "discountPercentage": 20,
+    "rating": "3.6",
+    "reviewCount": 4,
+    "stock": 77,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_34",
+    "slug": "apple-electronics-item-10",
+    "name": "Apple Premium Electronics Item 10",
+    "brand": "Apple",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Electronics Item 10. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 4569,
+    "originalPrice": 6622,
+    "discountPercentage": 31,
+    "rating": "3.1",
+    "reviewCount": 144,
+    "stock": 8,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_35",
+    "slug": "nike-electronics-item-11",
+    "name": "Nike Premium Electronics Item 11",
+    "brand": "Nike",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Electronics Item 11. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 23175,
+    "originalPrice": 32188,
+    "discountPercentage": 28,
+    "rating": "4.4",
+    "reviewCount": 383,
+    "stock": 98,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_36",
+    "slug": "samsung-electronics-item-12",
+    "name": "Samsung Premium Electronics Item 12",
+    "brand": "Samsung",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Electronics Item 12. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 36710,
+    "originalPrice": 40341,
+    "discountPercentage": 9,
+    "rating": "4.3",
+    "reviewCount": 532,
+    "stock": 54,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_37",
+    "slug": "lg-electronics-item-13",
+    "name": "LG Premium Electronics Item 13",
+    "brand": "LG",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Electronics Item 13. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 19129,
+    "originalPrice": 23329,
+    "discountPercentage": 18,
+    "rating": "3.4",
+    "reviewCount": 691,
+    "stock": 6,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_38",
+    "slug": "philips-electronics-item-14",
+    "name": "Philips Premium Electronics Item 14",
+    "brand": "Philips",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Electronics Item 14. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 19110,
+    "originalPrice": 22751,
+    "discountPercentage": 16,
+    "rating": "4.8",
+    "reviewCount": 672,
+    "stock": 34,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_39",
+    "slug": "puma-electronics-item-15",
+    "name": "Puma Premium Electronics Item 15",
+    "brand": "Puma",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Electronics Item 15. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 31646,
+    "originalPrice": 43351,
+    "discountPercentage": 27,
+    "rating": "4.4",
+    "reviewCount": 112,
+    "stock": 13,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_40",
+    "slug": "sony-electronics-item-16",
+    "name": "Sony Premium Electronics Item 16",
+    "brand": "Sony",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Electronics Item 16. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 2620,
+    "originalPrice": 2647,
+    "discountPercentage": 1,
+    "rating": "4.6",
+    "reviewCount": 946,
+    "stock": 37,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_41",
+    "slug": "puma-electronics-item-17",
+    "name": "Puma Premium Electronics Item 17",
+    "brand": "Puma",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Electronics Item 17. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 44957,
+    "originalPrice": 49404,
+    "discountPercentage": 9,
+    "rating": "4.0",
+    "reviewCount": 587,
+    "stock": 12,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_42",
+    "slug": "samsung-electronics-item-18",
+    "name": "Samsung Premium Electronics Item 18",
+    "brand": "Samsung",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Electronics Item 18. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 29176,
+    "originalPrice": 36020,
+    "discountPercentage": 19,
+    "rating": "4.0",
+    "reviewCount": 559,
+    "stock": 49,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_43",
+    "slug": "lg-electronics-item-19",
+    "name": "LG Premium Electronics Item 19",
+    "brand": "LG",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Electronics Item 19. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 30332,
+    "originalPrice": 31271,
+    "discountPercentage": 3,
+    "rating": "4.3",
+    "reviewCount": 212,
+    "stock": 82,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_44",
+    "slug": "sony-electronics-item-20",
+    "name": "Sony Premium Electronics Item 20",
+    "brand": "Sony",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Electronics Item 20. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 2328,
+    "originalPrice": 3024,
+    "discountPercentage": 23,
+    "rating": "4.5",
+    "reviewCount": 48,
+    "stock": 18,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_45",
+    "slug": "philips-electronics-item-21",
+    "name": "Philips Premium Electronics Item 21",
+    "brand": "Philips",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Electronics Item 21. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 32250,
+    "originalPrice": 41884,
+    "discountPercentage": 23,
+    "rating": "3.5",
+    "reviewCount": 39,
+    "stock": 66,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": true
+  },
+  {
+    "id": "prod_46",
+    "slug": "samsung-electronics-item-22",
+    "name": "Samsung Premium Electronics Item 22",
+    "brand": "Samsung",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Electronics Item 22. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 8703,
+    "originalPrice": 10745,
+    "discountPercentage": 19,
+    "rating": "4.6",
+    "reviewCount": 211,
+    "stock": 43,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_47",
+    "slug": "nike-electronics-item-23",
+    "name": "Nike Premium Electronics Item 23",
+    "brand": "Nike",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Electronics Item 23. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 16866,
+    "originalPrice": 30118,
+    "discountPercentage": 44,
+    "rating": "4.3",
+    "reviewCount": 151,
+    "stock": 3,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_48",
+    "slug": "adidas-electronics-item-24",
+    "name": "Adidas Premium Electronics Item 24",
+    "brand": "Adidas",
+    "category": "Electronics",
+    "subcategory": "Electronics Accessories",
+    "shortDescription": "A premium electronics item by Adidas.",
+    "fullDescription": "This is a highly detailed description for the Adidas Premium Electronics Item 24. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 8929,
+    "originalPrice": 16848,
+    "discountPercentage": 47,
+    "rating": "3.0",
+    "reviewCount": 619,
+    "stock": 33,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_49",
+    "slug": "l'oreal-fashion-item-1",
+    "name": "L'Oreal Premium Fashion Item 1",
+    "brand": "L'Oreal",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Fashion Item 1. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/1.webp"
+    ],
+    "price": 8867,
+    "originalPrice": 11225,
+    "discountPercentage": 21,
+    "rating": "4.7",
+    "reviewCount": 196,
+    "stock": 98,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_50",
+    "slug": "nivea-fashion-item-2",
+    "name": "Nivea Premium Fashion Item 2",
+    "brand": "Nivea",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Fashion Item 2. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/2.webp"
+    ],
+    "price": 35377,
+    "originalPrice": 37239,
+    "discountPercentage": 5,
+    "rating": "4.7",
+    "reviewCount": 96,
+    "stock": 37,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_51",
+    "slug": "apple-fashion-item-3",
+    "name": "Apple Premium Fashion Item 3",
+    "brand": "Apple",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Fashion Item 3. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+    ],
+    "price": 6661,
+    "originalPrice": 10409,
+    "discountPercentage": 36,
+    "rating": "4.5",
+    "reviewCount": 124,
+    "stock": 30,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_52",
+    "slug": "l'oreal-fashion-item-4",
+    "name": "L'Oreal Premium Fashion Item 4",
+    "brand": "L'Oreal",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Fashion Item 4. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/black-women's-gown/4.webp"
+    ],
+    "price": 16996,
+    "originalPrice": 24633,
+    "discountPercentage": 31,
+    "rating": "3.5",
+    "reviewCount": 623,
+    "stock": 29,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_53",
+    "slug": "nivea-fashion-item-5",
+    "name": "Nivea Premium Fashion Item 5",
+    "brand": "Nivea",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Fashion Item 5. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/corset-leather-with-skirt/1.webp"
+    ],
+    "price": 22409,
+    "originalPrice": 29879,
+    "discountPercentage": 25,
+    "rating": "4.5",
+    "reviewCount": 753,
+    "stock": 8,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_54",
+    "slug": "nivea-fashion-item-6",
+    "name": "Nivea Premium Fashion Item 6",
+    "brand": "Nivea",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Fashion Item 6. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-bags/heshe-women's-leather-bag/1.webp"
+    ],
+    "price": 5582,
+    "originalPrice": 10946,
+    "discountPercentage": 49,
+    "rating": "4.1",
+    "reviewCount": 667,
+    "stock": 73,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_55",
+    "slug": "nike-fashion-item-7",
+    "name": "Nike Premium Fashion Item 7",
+    "brand": "Nike",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Fashion Item 7. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sunglasses/classic-sun-glasses/1.webp"
+    ],
+    "price": 18002,
+    "originalPrice": 30004,
+    "discountPercentage": 40,
+    "rating": "3.2",
+    "reviewCount": 922,
+    "stock": 86,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_56",
+    "slug": "l'oreal-fashion-item-8",
+    "name": "L'Oreal Premium Fashion Item 8",
+    "brand": "L'Oreal",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Fashion Item 8. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+    ],
+    "price": 2763,
+    "originalPrice": 3498,
+    "discountPercentage": 21,
+    "rating": "4.9",
+    "reviewCount": 968,
+    "stock": 53,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_57",
+    "slug": "samsung-fashion-item-9",
+    "name": "Samsung Premium Fashion Item 9",
+    "brand": "Samsung",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Fashion Item 9. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp"
+    ],
+    "price": 9268,
+    "originalPrice": 9860,
+    "discountPercentage": 6,
+    "rating": "3.4",
+    "reviewCount": 649,
+    "stock": 78,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_58",
+    "slug": "l'oreal-fashion-item-10",
+    "name": "L'Oreal Premium Fashion Item 10",
+    "brand": "L'Oreal",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Fashion Item 10. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp"
+    ],
+    "price": 16601,
+    "originalPrice": 30743,
+    "discountPercentage": 46,
+    "rating": "5.0",
+    "reviewCount": 297,
+    "stock": 83,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_59",
+    "slug": "philips-fashion-item-11",
+    "name": "Philips Premium Fashion Item 11",
+    "brand": "Philips",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Fashion Item 11. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp"
+    ],
+    "price": 8468,
+    "originalPrice": 9515,
+    "discountPercentage": 11,
+    "rating": "4.4",
+    "reviewCount": 784,
+    "stock": 79,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_60",
+    "slug": "lg-fashion-item-12",
+    "name": "LG Premium Fashion Item 12",
+    "brand": "LG",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Fashion Item 12. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/1.webp"
+    ],
+    "price": 16225,
+    "originalPrice": 24584,
+    "discountPercentage": 34,
+    "rating": "3.7",
+    "reviewCount": 322,
+    "stock": 31,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_61",
+    "slug": "adidas-fashion-item-13",
+    "name": "Adidas Premium Fashion Item 13",
+    "brand": "Adidas",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Adidas.",
+    "fullDescription": "This is a highly detailed description for the Adidas Premium Fashion Item 13. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/2.webp"
+    ],
+    "price": 14491,
+    "originalPrice": 28415,
+    "discountPercentage": 49,
+    "rating": "4.5",
+    "reviewCount": 125,
+    "stock": 28,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": true,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_62",
+    "slug": "nike-fashion-item-14",
+    "name": "Nike Premium Fashion Item 14",
+    "brand": "Nike",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Fashion Item 14. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+    ],
+    "price": 10256,
+    "originalPrice": 11396,
+    "discountPercentage": 10,
+    "rating": "3.3",
+    "reviewCount": 336,
+    "stock": 23,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_63",
+    "slug": "apple-fashion-item-15",
+    "name": "Apple Premium Fashion Item 15",
+    "brand": "Apple",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Fashion Item 15. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/black-women's-gown/4.webp"
+    ],
+    "price": 29186,
+    "originalPrice": 42299,
+    "discountPercentage": 31,
+    "rating": "3.2",
+    "reviewCount": 28,
+    "stock": 85,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_64",
+    "slug": "nivea-fashion-item-16",
+    "name": "Nivea Premium Fashion Item 16",
+    "brand": "Nivea",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Fashion Item 16. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/corset-leather-with-skirt/1.webp"
+    ],
+    "price": 19915,
+    "originalPrice": 34940,
+    "discountPercentage": 43,
+    "rating": "4.2",
+    "reviewCount": 821,
+    "stock": 97,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_65",
+    "slug": "puma-fashion-item-17",
+    "name": "Puma Premium Fashion Item 17",
+    "brand": "Puma",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Fashion Item 17. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-bags/heshe-women's-leather-bag/1.webp"
+    ],
+    "price": 46886,
+    "originalPrice": 47843,
+    "discountPercentage": 2,
+    "rating": "3.4",
+    "reviewCount": 737,
+    "stock": 22,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_66",
+    "slug": "philips-fashion-item-18",
+    "name": "Philips Premium Fashion Item 18",
+    "brand": "Philips",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Fashion Item 18. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sunglasses/classic-sun-glasses/1.webp"
+    ],
+    "price": 41093,
+    "originalPrice": 43716,
+    "discountPercentage": 6,
+    "rating": "4.6",
+    "reviewCount": 52,
+    "stock": 79,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_67",
+    "slug": "nivea-fashion-item-19",
+    "name": "Nivea Premium Fashion Item 19",
+    "brand": "Nivea",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Fashion Item 19. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+    ],
+    "price": 8843,
+    "originalPrice": 11485,
+    "discountPercentage": 23,
+    "rating": "4.7",
+    "reviewCount": 380,
+    "stock": 11,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_68",
+    "slug": "adidas-fashion-item-20",
+    "name": "Adidas Premium Fashion Item 20",
+    "brand": "Adidas",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Adidas.",
+    "fullDescription": "This is a highly detailed description for the Adidas Premium Fashion Item 20. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp"
+    ],
+    "price": 33104,
+    "originalPrice": 38051,
+    "discountPercentage": 13,
+    "rating": "4.1",
+    "reviewCount": 14,
+    "stock": 14,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_69",
+    "slug": "lg-fashion-item-21",
+    "name": "LG Premium Fashion Item 21",
+    "brand": "LG",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Fashion Item 21. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp"
+    ],
+    "price": 30537,
+    "originalPrice": 31810,
+    "discountPercentage": 4,
+    "rating": "3.9",
+    "reviewCount": 209,
+    "stock": 30,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_70",
+    "slug": "nike-fashion-item-22",
+    "name": "Nike Premium Fashion Item 22",
+    "brand": "Nike",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Fashion Item 22. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp"
+    ],
+    "price": 33161,
+    "originalPrice": 33161,
+    "discountPercentage": 0,
+    "rating": "3.3",
+    "reviewCount": 785,
+    "stock": 60,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_71",
+    "slug": "puma-fashion-item-23",
+    "name": "Puma Premium Fashion Item 23",
+    "brand": "Puma",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Fashion Item 23. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/1.webp"
+    ],
+    "price": 19244,
+    "originalPrice": 24993,
+    "discountPercentage": 23,
+    "rating": "3.0",
+    "reviewCount": 996,
+    "stock": 11,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_72",
+    "slug": "apple-fashion-item-24",
+    "name": "Apple Premium Fashion Item 24",
+    "brand": "Apple",
+    "category": "Fashion",
+    "subcategory": "Fashion Accessories",
+    "shortDescription": "A premium fashion item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Fashion Item 24. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/2.webp"
+    ],
+    "price": 25246,
+    "originalPrice": 43528,
+    "discountPercentage": 42,
+    "rating": "4.1",
+    "reviewCount": 972,
+    "stock": 74,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_73",
+    "slug": "l'oreal-home-item-1",
+    "name": "L'Oreal Premium Home Item 1",
+    "brand": "L'Oreal",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Home Item 1. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sports-accessories/basketball/1.webp"
+    ],
+    "price": 19200,
+    "originalPrice": 30969,
+    "discountPercentage": 38,
+    "rating": "4.8",
+    "reviewCount": 113,
+    "stock": 77,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_74",
+    "slug": "samsung-home-item-2",
+    "name": "Samsung Premium Home Item 2",
+    "brand": "Samsung",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Home Item 2. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+    ],
+    "price": 33840,
+    "originalPrice": 43949,
+    "discountPercentage": 23,
+    "rating": "3.2",
+    "reviewCount": 894,
+    "stock": 86,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_75",
+    "slug": "philips-home-item-3",
+    "name": "Philips Premium Home Item 3",
+    "brand": "Philips",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Home Item 3. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp"
+    ],
+    "price": 20110,
+    "originalPrice": 31922,
+    "discountPercentage": 37,
+    "rating": "3.2",
+    "reviewCount": 182,
+    "stock": 98,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": true
+  },
+  {
+    "id": "prod_76",
+    "slug": "nike-home-item-4",
+    "name": "Nike Premium Home Item 4",
+    "brand": "Nike",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Home Item 4. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp"
+    ],
+    "price": 21943,
+    "originalPrice": 40637,
+    "discountPercentage": 46,
+    "rating": "3.5",
+    "reviewCount": 34,
+    "stock": 70,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": true
+  },
+  {
+    "id": "prod_77",
+    "slug": "nike-home-item-5",
+    "name": "Nike Premium Home Item 5",
+    "brand": "Nike",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Home Item 5. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp"
+    ],
+    "price": 25180,
+    "originalPrice": 29977,
+    "discountPercentage": 16,
+    "rating": "4.9",
+    "reviewCount": 509,
+    "stock": 76,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_78",
+    "slug": "lg-home-item-6",
+    "name": "LG Premium Home Item 6",
+    "brand": "LG",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Home Item 6. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/1.webp"
+    ],
+    "price": 2692,
+    "originalPrice": 4643,
+    "discountPercentage": 42,
+    "rating": "4.6",
+    "reviewCount": 140,
+    "stock": 0,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_79",
+    "slug": "l'oreal-home-item-7",
+    "name": "L'Oreal Premium Home Item 7",
+    "brand": "L'Oreal",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Home Item 7. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/2.webp"
+    ],
+    "price": 18378,
+    "originalPrice": 30129,
+    "discountPercentage": 39,
+    "rating": "3.5",
+    "reviewCount": 939,
+    "stock": 52,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_80",
+    "slug": "l'oreal-home-item-8",
+    "name": "L'Oreal Premium Home Item 8",
+    "brand": "L'Oreal",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Home Item 8. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sunglasses/classic-sun-glasses/1.webp"
+    ],
+    "price": 3771,
+    "originalPrice": 5028,
+    "discountPercentage": 25,
+    "rating": "4.8",
+    "reviewCount": 238,
+    "stock": 32,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_81",
+    "slug": "nivea-home-item-9",
+    "name": "Nivea Premium Home Item 9",
+    "brand": "Nivea",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Home Item 9. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-bags/heshe-women's-leather-bag/1.webp"
+    ],
+    "price": 24412,
+    "originalPrice": 25430,
+    "discountPercentage": 4,
+    "rating": "3.1",
+    "reviewCount": 155,
+    "stock": 15,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_82",
+    "slug": "nivea-home-item-10",
+    "name": "Nivea Premium Home Item 10",
+    "brand": "Nivea",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Home Item 10. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/black-women's-gown/4.webp"
+    ],
+    "price": 27759,
+    "originalPrice": 34699,
+    "discountPercentage": 20,
+    "rating": "5.0",
+    "reviewCount": 371,
+    "stock": 20,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_83",
+    "slug": "nivea-home-item-11",
+    "name": "Nivea Premium Home Item 11",
+    "brand": "Nivea",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Home Item 11. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/corset-leather-with-skirt/1.webp"
+    ],
+    "price": 21811,
+    "originalPrice": 36969,
+    "discountPercentage": 41,
+    "rating": "3.1",
+    "reviewCount": 645,
+    "stock": 57,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_84",
+    "slug": "lg-home-item-12",
+    "name": "LG Premium Home Item 12",
+    "brand": "LG",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by LG.",
+    "fullDescription": "This is a highly detailed description for the LG Premium Home Item 12. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 30796,
+    "originalPrice": 33474,
+    "discountPercentage": 8,
+    "rating": "3.5",
+    "reviewCount": 984,
+    "stock": 47,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_85",
+    "slug": "samsung-home-item-13",
+    "name": "Samsung Premium Home Item 13",
+    "brand": "Samsung",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Home Item 13. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 9752,
+    "originalPrice": 9851,
+    "discountPercentage": 1,
+    "rating": "3.0",
+    "reviewCount": 854,
+    "stock": 1,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_86",
+    "slug": "philips-home-item-14",
+    "name": "Philips Premium Home Item 14",
+    "brand": "Philips",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Home Item 14. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/apple/1.webp"
+    ],
+    "price": 9715,
+    "originalPrice": 17992,
+    "discountPercentage": 46,
+    "rating": "4.7",
+    "reviewCount": 478,
+    "stock": 17,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_87",
+    "slug": "nivea-home-item-15",
+    "name": "Nivea Premium Home Item 15",
+    "brand": "Nivea",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Home Item 15. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/beef-steak/1.webp"
+    ],
+    "price": 15230,
+    "originalPrice": 27691,
+    "discountPercentage": 45,
+    "rating": "3.1",
+    "reviewCount": 810,
+    "stock": 95,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_88",
+    "slug": "sony-home-item-16",
+    "name": "Sony Premium Home Item 16",
+    "brand": "Sony",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Home Item 16. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/cat-food/1.webp"
+    ],
+    "price": 18483,
+    "originalPrice": 33007,
+    "discountPercentage": 44,
+    "rating": "4.9",
+    "reviewCount": 642,
+    "stock": 82,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_89",
+    "slug": "apple-home-item-17",
+    "name": "Apple Premium Home Item 17",
+    "brand": "Apple",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Home Item 17. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/chicken-meat/1.webp"
+    ],
+    "price": 24868,
+    "originalPrice": 33158,
+    "discountPercentage": 25,
+    "rating": "4.0",
+    "reviewCount": 552,
+    "stock": 98,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_90",
+    "slug": "adidas-home-item-18",
+    "name": "Adidas Premium Home Item 18",
+    "brand": "Adidas",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Adidas.",
+    "fullDescription": "This is a highly detailed description for the Adidas Premium Home Item 18. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/chicken-meat/2.webp"
+    ],
+    "price": 6459,
+    "originalPrice": 8971,
+    "discountPercentage": 28,
+    "rating": "4.7",
+    "reviewCount": 367,
+    "stock": 3,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_91",
+    "slug": "l'oreal-home-item-19",
+    "name": "L'Oreal Premium Home Item 19",
+    "brand": "L'Oreal",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Home Item 19. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/cooking-oil/1.webp"
+    ],
+    "price": 27807,
+    "originalPrice": 37076,
+    "discountPercentage": 25,
+    "rating": "3.6",
+    "reviewCount": 464,
+    "stock": 58,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_92",
+    "slug": "l'oreal-home-item-20",
+    "name": "L'Oreal Premium Home Item 20",
+    "brand": "L'Oreal",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Home Item 20. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+    ],
+    "price": 4283,
+    "originalPrice": 4509,
+    "discountPercentage": 5,
+    "rating": "4.3",
+    "reviewCount": 952,
+    "stock": 52,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_93",
+    "slug": "philips-home-item-21",
+    "name": "Philips Premium Home Item 21",
+    "brand": "Philips",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Home Item 21. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/motorcycle/generic-motorcycle/1.webp"
+    ],
+    "price": 15482,
+    "originalPrice": 18654,
+    "discountPercentage": 17,
+    "rating": "3.9",
+    "reviewCount": 238,
+    "stock": 27,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_94",
+    "slug": "l'oreal-home-item-22",
+    "name": "L'Oreal Premium Home Item 22",
+    "brand": "L'Oreal",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Home Item 22. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/motorcycle/generic-motorcycle/4.webp"
+    ],
+    "price": 6763,
+    "originalPrice": 10736,
+    "discountPercentage": 37,
+    "rating": "3.1",
+    "reviewCount": 792,
+    "stock": 30,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_95",
+    "slug": "nike-home-item-23",
+    "name": "Nike Premium Home Item 23",
+    "brand": "Nike",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Home Item 23. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sports-accessories/baseball-ball/1.webp"
+    ],
+    "price": 29757,
+    "originalPrice": 35852,
+    "discountPercentage": 17,
+    "rating": "3.4",
+    "reviewCount": 573,
+    "stock": 58,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_96",
+    "slug": "philips-home-item-24",
+    "name": "Philips Premium Home Item 24",
+    "brand": "Philips",
+    "category": "Home",
+    "subcategory": "Home Accessories",
+    "shortDescription": "A premium home item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Home Item 24. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sports-accessories/basketball/1.webp"
+    ],
+    "price": 14989,
+    "originalPrice": 16472,
+    "discountPercentage": 9,
+    "rating": "4.5",
+    "reviewCount": 825,
+    "stock": 25,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_97",
+    "slug": "sony-beauty-item-1",
+    "name": "Sony Premium Beauty Item 1",
+    "brand": "Sony",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Beauty Item 1. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+    ],
+    "price": 15864,
+    "originalPrice": 18235,
+    "discountPercentage": 13,
+    "rating": "4.1",
+    "reviewCount": 922,
+    "stock": 17,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": true
+  },
+  {
+    "id": "prod_98",
+    "slug": "nivea-beauty-item-2",
+    "name": "Nivea Premium Beauty Item 2",
+    "brand": "Nivea",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Beauty Item 2. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/2.webp"
+    ],
+    "price": 27188,
+    "originalPrice": 43853,
+    "discountPercentage": 38,
+    "rating": "3.7",
+    "reviewCount": 746,
+    "stock": 28,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_99",
+    "slug": "nike-beauty-item-3",
+    "name": "Nike Premium Beauty Item 3",
+    "brand": "Nike",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Beauty Item 3. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/3.webp"
+    ],
+    "price": 29662,
+    "originalPrice": 30898,
+    "discountPercentage": 4,
+    "rating": "4.8",
+    "reviewCount": 359,
+    "stock": 70,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_100",
+    "slug": "samsung-beauty-item-4",
+    "name": "Samsung Premium Beauty Item 4",
+    "brand": "Samsung",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Beauty Item 4. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/4.webp"
+    ],
+    "price": 30768,
+    "originalPrice": 50440,
+    "discountPercentage": 39,
+    "rating": "4.0",
+    "reviewCount": 267,
+    "stock": 32,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_101",
+    "slug": "apple-beauty-item-5",
+    "name": "Apple Premium Beauty Item 5",
+    "brand": "Apple",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Beauty Item 5. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/1.webp"
+    ],
+    "price": 27981,
+    "originalPrice": 37309,
+    "discountPercentage": 25,
+    "rating": "3.2",
+    "reviewCount": 41,
+    "stock": 75,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_102",
+    "slug": "philips-beauty-item-6",
+    "name": "Philips Premium Beauty Item 6",
+    "brand": "Philips",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Beauty Item 6. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-baseball-cleats/2.webp"
+    ],
+    "price": 624,
+    "originalPrice": 791,
+    "discountPercentage": 21,
+    "rating": "4.2",
+    "reviewCount": 857,
+    "stock": 27,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_103",
+    "slug": "philips-beauty-item-7",
+    "name": "Philips Premium Beauty Item 7",
+    "brand": "Philips",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Philips.",
+    "fullDescription": "This is a highly detailed description for the Philips Premium Beauty Item 7. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sunglasses/classic-sun-glasses/1.webp"
+    ],
+    "price": 11194,
+    "originalPrice": 17223,
+    "discountPercentage": 35,
+    "rating": "4.0",
+    "reviewCount": 816,
+    "stock": 72,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_104",
+    "slug": "nivea-beauty-item-8",
+    "name": "Nivea Premium Beauty Item 8",
+    "brand": "Nivea",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Beauty Item 8. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-bags/heshe-women's-leather-bag/1.webp"
+    ],
+    "price": 15210,
+    "originalPrice": 18108,
+    "discountPercentage": 16,
+    "rating": "4.3",
+    "reviewCount": 66,
+    "stock": 65,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_105",
+    "slug": "nivea-beauty-item-9",
+    "name": "Nivea Premium Beauty Item 9",
+    "brand": "Nivea",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Beauty Item 9. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/black-women's-gown/4.webp"
+    ],
+    "price": 39578,
+    "originalPrice": 49473,
+    "discountPercentage": 20,
+    "rating": "4.8",
+    "reviewCount": 511,
+    "stock": 33,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": true,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_106",
+    "slug": "puma-beauty-item-10",
+    "name": "Puma Premium Beauty Item 10",
+    "brand": "Puma",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Beauty Item 10. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/womens-dresses/corset-leather-with-skirt/1.webp"
+    ],
+    "price": 2252,
+    "originalPrice": 2322,
+    "discountPercentage": 3,
+    "rating": "3.7",
+    "reviewCount": 404,
+    "stock": 32,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_107",
+    "slug": "l'oreal-beauty-item-11",
+    "name": "L'Oreal Premium Beauty Item 11",
+    "brand": "L'Oreal",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Beauty Item 11. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/apple-macbook-pro-14-inch-space-grey/3.webp"
+    ],
+    "price": 23397,
+    "originalPrice": 35451,
+    "discountPercentage": 34,
+    "rating": "3.0",
+    "reviewCount": 974,
+    "stock": 22,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_108",
+    "slug": "nike-beauty-item-12",
+    "name": "Nike Premium Beauty Item 12",
+    "brand": "Nike",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Nike.",
+    "fullDescription": "This is a highly detailed description for the Nike Premium Beauty Item 12. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/2.webp"
+    ],
+    "price": 22668,
+    "originalPrice": 39769,
+    "discountPercentage": 43,
+    "rating": "4.7",
+    "reviewCount": 312,
+    "stock": 33,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_109",
+    "slug": "l'oreal-beauty-item-13",
+    "name": "L'Oreal Premium Beauty Item 13",
+    "brand": "L'Oreal",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Beauty Item 13. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/apple/1.webp"
+    ],
+    "price": 20537,
+    "originalPrice": 33668,
+    "discountPercentage": 39,
+    "rating": "4.4",
+    "reviewCount": 444,
+    "stock": 30,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_110",
+    "slug": "l'oreal-beauty-item-14",
+    "name": "L'Oreal Premium Beauty Item 14",
+    "brand": "L'Oreal",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Beauty Item 14. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/beef-steak/1.webp"
+    ],
+    "price": 15872,
+    "originalPrice": 28343,
+    "discountPercentage": 44,
+    "rating": "4.2",
+    "reviewCount": 876,
+    "stock": 19,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_111",
+    "slug": "sony-beauty-item-15",
+    "name": "Sony Premium Beauty Item 15",
+    "brand": "Sony",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Beauty Item 15. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/cat-food/1.webp"
+    ],
+    "price": 34114,
+    "originalPrice": 40612,
+    "discountPercentage": 16,
+    "rating": "4.7",
+    "reviewCount": 607,
+    "stock": 77,
+    "seller": "TopSeller_3",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_112",
+    "slug": "samsung-beauty-item-16",
+    "name": "Samsung Premium Beauty Item 16",
+    "brand": "Samsung",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Samsung.",
+    "fullDescription": "This is a highly detailed description for the Samsung Premium Beauty Item 16. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/chicken-meat/1.webp"
+    ],
+    "price": 22651,
+    "originalPrice": 30610,
+    "discountPercentage": 26,
+    "rating": "3.0",
+    "reviewCount": 388,
+    "stock": 48,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  },
+  {
+    "id": "prod_113",
+    "slug": "sony-beauty-item-17",
+    "name": "Sony Premium Beauty Item 17",
+    "brand": "Sony",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Beauty Item 17. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/chicken-meat/2.webp"
+    ],
+    "price": 36975,
+    "originalPrice": 47404,
+    "discountPercentage": 22,
+    "rating": "4.1",
+    "reviewCount": 520,
+    "stock": 25,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_114",
+    "slug": "l'oreal-beauty-item-18",
+    "name": "L'Oreal Premium Beauty Item 18",
+    "brand": "L'Oreal",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by L'Oreal.",
+    "fullDescription": "This is a highly detailed description for the L'Oreal Premium Beauty Item 18. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/groceries/cooking-oil/1.webp"
+    ],
+    "price": 19957,
+    "originalPrice": 33826,
+    "discountPercentage": 41,
+    "rating": "4.5",
+    "reviewCount": 154,
+    "stock": 69,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_115",
+    "slug": "nivea-beauty-item-19",
+    "name": "Nivea Premium Beauty Item 19",
+    "brand": "Nivea",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Beauty Item 19. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-watches/brown-leather-belt-watch/3.webp"
+    ],
+    "price": 34813,
+    "originalPrice": 45212,
+    "discountPercentage": 23,
+    "rating": "3.7",
+    "reviewCount": 803,
+    "stock": 44,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_116",
+    "slug": "sony-beauty-item-20",
+    "name": "Sony Premium Beauty Item 20",
+    "brand": "Sony",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Sony.",
+    "fullDescription": "This is a highly detailed description for the Sony Premium Beauty Item 20. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/motorcycle/generic-motorcycle/1.webp"
+    ],
+    "price": 33919,
+    "originalPrice": 34612,
+    "discountPercentage": 2,
+    "rating": "4.8",
+    "reviewCount": 99,
+    "stock": 79,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_117",
+    "slug": "nivea-beauty-item-21",
+    "name": "Nivea Premium Beauty Item 21",
+    "brand": "Nivea",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Beauty Item 21. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/motorcycle/generic-motorcycle/4.webp"
+    ],
+    "price": 7376,
+    "originalPrice": 12092,
+    "discountPercentage": 39,
+    "rating": "3.6",
+    "reviewCount": 890,
+    "stock": 35,
+    "seller": "TopSeller_4",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": true,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_118",
+    "slug": "nivea-beauty-item-22",
+    "name": "Nivea Premium Beauty Item 22",
+    "brand": "Nivea",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Nivea.",
+    "fullDescription": "This is a highly detailed description for the Nivea Premium Beauty Item 22. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sports-accessories/baseball-ball/1.webp"
+    ],
+    "price": 2968,
+    "originalPrice": 5497,
+    "discountPercentage": 46,
+    "rating": "3.6",
+    "reviewCount": 15,
+    "stock": 81,
+    "seller": "TopSeller_0",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_119",
+    "slug": "puma-beauty-item-23",
+    "name": "Puma Premium Beauty Item 23",
+    "brand": "Puma",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Puma.",
+    "fullDescription": "This is a highly detailed description for the Puma Premium Beauty Item 23. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/sports-accessories/basketball/1.webp"
+    ],
+    "price": 27402,
+    "originalPrice": 44197,
+    "discountPercentage": 38,
+    "rating": "4.4",
+    "reviewCount": 293,
+    "stock": 59,
+    "seller": "TopSeller_2",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": false,
+    "bestSeller": false,
+    "newArrival": false,
+    "sponsored": false
+  },
+  {
+    "id": "prod_120",
+    "slug": "apple-beauty-item-24",
+    "name": "Apple Premium Beauty Item 24",
+    "brand": "Apple",
+    "category": "Beauty",
+    "subcategory": "Beauty Accessories",
+    "shortDescription": "A premium beauty item by Apple.",
+    "fullDescription": "This is a highly detailed description for the Apple Premium Beauty Item 24. It features the latest technology and premium build quality.",
+    "highlights": [
+      "High Quality",
+      "1 Year Warranty",
+      "Durable"
+    ],
+    "specifications": {
+      "Color": "Black",
+      "Weight": "500g"
+    },
+    "images": [
+      "/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+    ],
+    "price": 20208,
+    "originalPrice": 39624,
+    "discountPercentage": 49,
+    "rating": "3.0",
+    "reviewCount": 488,
+    "stock": 33,
+    "seller": "TopSeller_1",
+    "deliveryEstimate": "2-3 Business Days",
+    "variants": [],
+    "colors": [
+      "Black",
+      "White",
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "badges": [
+      "Great Deal"
+    ],
+    "featured": false,
+    "trending": true,
+    "bestSeller": false,
+    "newArrival": true,
+    "sponsored": false
+  }
+]

@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: global-platform-ingress
+  namespace: platform
+  annotations:
+    nginx.ingress.kubernetes.io/upstream-hash-by: "$http_x_tenant_id"
+spec:
+  rules:
+    - host: api.platform.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cell-router
+                port:
+                  number: 8083

@@ -1,0 +1,17 @@
+server:
+  port: ${AGGREGATOR_PORT:8084}
+
+spring:
+  application:
+    name: global-dashboard-aggregator
+  data:
+    redis:
+      host: ${REDIS_HOST:${SPRING_REDIS_HOST:localhost}}
+      port: ${REDIS_PORT:${SPRING_REDIS_PORT:6379}}
+      password: ${REDIS_PASSWORD:${SPRING_REDIS_PASSWORD:localdevpassword}}
+
+platform:
+  aggregator:
+    default-cell-id: ${DEFAULT_CELL_ID:cell-alpha}
+    default-cell-url: ${CELL_ALPHA_URL:http://localhost:8081}
+    health-timeout-ms: 1500

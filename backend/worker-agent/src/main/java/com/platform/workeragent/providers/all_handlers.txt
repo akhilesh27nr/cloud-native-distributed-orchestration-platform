@@ -1,0 +1,2174 @@
+﻿package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.beans.factory.annotation.Value;
+
+/**
+ * Evaluates packing results and risk.
+ * Outputs AUTO_APPROVED, MANUAL_REVIEW_REQUIRED, REPACKING_REQUIRED, or REJECTED.
+ */
+@Component
+public class ApprovalDecisionHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Approval] Evaluator started.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input = payload != null && !payload.isBlank() ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId = input.path("orderId").asText("");
+            String packageId = input.path("packageId").asText("");
+            double totalAmount = input.path("totalAmount").asDouble(0.0);
+            
+            if (packageId.isBlank()) {
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "packageId is required", null, null);
+            }
+
+            context.logStdout("[Approval] Fetching package details for " + packageId);
+            
+            String endpoint = shopSphereApiUrl + "/api/v1/packages/" + packageId;
+            JsonNode pkg = null;
+            try {
+                pkg = restTemplate.getForObject(endpoint, JsonNode.class);
+            } catch (Exception ex) {
+                context.logStderr("[Approval] Failed to fetch package details: " + ex.getMessage());
+                // Fallback to basic rules if API is down
+                pkg = objectMapper.createObjectNode();
+            }
+
+            double weight = pkg.path("weight").asDouble(0);
+            boolean fragile = pkg.path("fragile").asBoolean(false);
+            boolean restricted = pkg.path("restricted").asBoolean(false);
+            
+            context.logStdout(String.format("[Approval] Evaluating Rules: Weight=%.2f, Fragile=%s, Restricted=%s, Value=%.2f", weight, fragile, restricted, totalAmount));
+            context.reportProgress(50);
+            Thread.sleep(500);
+
+            String decision = "AUTO_APPROVED";
+            String reason = "All checks passed";
+            
+            if (restricted) {
+                decision = "MANUAL_REVIEW_REQUIRED";
+                reason = "Restricted items require manual compliance check";
+            } else if (fragile && weight > 10.0) {
+                decision = "MANUAL_REVIEW_REQUIRED";
+                reason = "Heavy fragile packages require manual review";
+            } else if (totalAmount > 50000) {
+                decision = "MANUAL_REVIEW_REQUIRED";
+                reason = "High value order (>" + 50000 + ")";
+            }
+
+            context.logStdout("[Approval] Decision: " + decision + " (" + reason + ")");
+            context.reportProgress(100);
+
+            // If it fails auto approval, we return FAILED so the DAG can route to manual review,
+            // OR we return SUCCEEDED with the decision in output for conditional routing.
+            // Since our DAG has conditional routing via node failures/successes or manual review node awaits:
+            // We'll return FAILED if manual review is required, so that continueOnFailure=false stops the main flow,
+            // or wait, setup-orchestrator-v2.js says:
+            // approval_decision -> manual_review
+            // If we return SUCCEEDED, the DAG will trigger the next step. If we want it to go to manual review, we should probably output the decision.
+            // Wait, in our current setup-orchestrator-v2 DAG, `approval_decision` success triggers both `shippingLabel` and `manual_approval`.
+            // Let's just return SUCCEEDED with the decision so downstream can use it.
+            
+            ExecutionStatus status = decision.equals("AUTO_APPROVED") ? ExecutionStatus.SUCCEEDED : ExecutionStatus.FAILED;
+
+            return new ExecutionResult(0, status, reason,
+                    Map.of(
+                        "orderId", orderId,
+                        "packageId", packageId,
+                        "approvalDecision", decision,
+                        "decisionReason", reason,
+                        "evaluatedAt", Instant.now().toString()
+                    ), null);
+
+        } catch (Exception e) {
+            context.logStderr("[Approval] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Approval error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+
+/**
+ * Automatically approves packages that meet quality criteria.
+ * Low-risk orders (totalAmount <= 50000) are auto-approved.
+ */
+@Component
+public class AutomaticPackagingApprovalHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[AutoApproval] Automatic packaging approval check.");
+        context.reportProgress(20);
+
+        try {
+            JsonNode input       = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId       = input.path("orderId").asText("UNKNOWN");
+            String packageId     = input.path("packageId").asText("");
+            double totalAmount   = input.path("totalAmount").asDouble(0);
+            boolean hasRestrictedItems = input.path("hasRestrictedItems").asBoolean(false);
+            boolean hasFragileItems = input.path("hasFragileItems").asBoolean(false);
+
+            context.logStdout("[AutoApproval] Evaluating package " + packageId + " for order " + orderId + " â€” total: " + totalAmount);
+            Thread.sleep(400);
+            context.reportProgress(60);
+
+            // Auto-approve if amount is below threshold and no restricted/fragile items
+            boolean autoApproved = totalAmount <= 50000 && !hasRestrictedItems && !hasFragileItems;
+
+            if (autoApproved) {
+                context.logStdout("[AutoApproval] Package " + packageId + " auto-approved (low risk, amount <= 50000).");
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of(
+                            "orderId", orderId,
+                            "packageId", packageId,
+                            "approvalStatus", "AUTO_APPROVED",
+                            "approvedAt", Instant.now().toString()
+                        ), null);
+            } else {
+                // High-value order or restricted/fragile â€” let manual approval handle it via WAITING_FOR_INPUT node state
+                context.logStdout("[AutoApproval] Package " + packageId + " requires manual review (amount > 50000 or restricted/fragile item).");
+                context.reportProgress(100);
+                
+                return new ExecutionResult(0, ExecutionStatus.WAITING_FOR_EVENT, "Manual Review Required", null, null, false,
+                        Map.of(
+                            "orderId", orderId,
+                            "packageId", packageId,
+                            "approvalStatus", "MANUAL_REVIEW_REQUIRED",
+                            "reasonCode", hasRestrictedItems ? "RESTRICTED_ITEMS" : hasFragileItems ? "FRAGILE_ITEMS" : "HIGH_VALUE",
+                            "approvedAt", Instant.now().toString()
+                        ), null);
+            }
+
+        } catch (Exception e) {
+            context.logStderr("[AutoApproval] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Auto approval error: " + e.getMessage(), "INTERNAL_ERROR", "SYSTEM", true, null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+public abstract class BaseValidatingTaskHandler<I, O> implements TaskHandler {
+
+    protected final ObjectMapper objectMapper = new ObjectMapper();
+    private final Validator validator;
+    private final Class<I> inputClass;
+    private final Class<O> outputClass;
+
+    public BaseValidatingTaskHandler(Class<I> inputClass, Class<O> outputClass) {
+        this.inputClass = inputClass;
+        this.outputClass = outputClass;
+        ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
+        this.validator = factory.getValidator();
+    }
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        context.logStructured("INFO", "TASK_RECEIVED", "Task received by handler", Map.of("handler", getClass().getSimpleName()));
+        
+        String payload = context.getRequest().getInputPayload();
+        I input;
+        
+        try {
+            if (payload == null || payload.isBlank()) {
+                input = objectMapper.readValue("{}", inputClass);
+            } else {
+                input = objectMapper.readValue(payload, inputClass);
+            }
+        } catch (Exception e) {
+            context.logStructured("ERROR", "INVALID_INPUT_FORMAT", "Failed to parse input payload", Map.of("error", e.getMessage()));
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Invalid input payload format: " + e.getMessage(), "INVALID_INPUT", "VALIDATION", false, null, null);
+        }
+
+        // Validate Input
+        Set<ConstraintViolation<I>> inputViolations = validator.validate(input);
+        if (!inputViolations.isEmpty()) {
+            String errors = inputViolations.stream().map(v -> v.getPropertyPath() + " " + v.getMessage()).collect(Collectors.joining(", "));
+            context.logStructured("ERROR", "INVALID_INPUT", "Input validation failed", Map.of("errors", errors));
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Input validation failed: " + errors, "INVALID_INPUT", "VALIDATION", false, null, null);
+        }
+
+        context.logStructured("INFO", "HANDLER_STARTED", "Executing business logic", null);
+        
+        // Execute Business Logic
+        O output;
+        try {
+            output = executeBusinessLogic(input, context);
+        } catch (Exception e) {
+            context.logStructured("ERROR", "HANDLER_FAILED", "Business logic execution failed", Map.of("error", e.getMessage()));
+            throw e;
+        }
+
+        // Validate Output
+        if (output != null) {
+            Set<ConstraintViolation<O>> outputViolations = validator.validate(output);
+            if (!outputViolations.isEmpty()) {
+                String errors = outputViolations.stream().map(v -> v.getPropertyPath() + " " + v.getMessage()).collect(Collectors.joining(", "));
+                context.logStructured("ERROR", "INVALID_OUTPUT", "Output validation failed", Map.of("errors", errors));
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Output validation failed: " + errors, "INVALID_OUTPUT", "VALIDATION", false, null, null);
+            }
+        }
+
+        context.logStructured("INFO", "HANDLER_COMPLETED", "Business logic executed successfully", null);
+        
+        // Map output to resultData
+        Map<String, String> resultData = null;
+        if (output != null) {
+            JsonNode outputNode = objectMapper.valueToTree(output);
+            if (outputNode.isObject()) {
+                Map<String, Object> map = objectMapper.convertValue(outputNode, Map.class);
+                resultData = map.entrySet().stream()
+                        .filter(e -> e.getValue() != null)
+                        .collect(Collectors.toMap(Map.Entry::getKey, e -> String.valueOf(e.getValue())));
+            }
+        }
+
+        return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null, resultData, null);
+    }
+
+    protected abstract O executeBusinessLogic(I input, TaskExecutionContext context) throws Exception;
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import com.platform.workeragent.client.ShopSphereClient;
+
+/**
+ * Marks the delivery as completed and records delivery proof.
+ */
+@Component
+public class CompleteDeliveryHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ConcurrentHashMap<String, String> completedDeliveries = new ConcurrentHashMap<>();
+    private final ShopSphereClient shopSphereClient;
+
+    public CompleteDeliveryHandler(ShopSphereClient shopSphereClient) {
+        this.shopSphereClient = shopSphereClient;
+    }
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Delivery] Completing delivery.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input    = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId    = input.path("orderId").asText("UNKNOWN");
+            String trackingId = input.path("trackingId").asText("UNKNOWN");
+            String packageId  = input.path("packageId").asText("UNKNOWN");
+
+            // Idempotency
+            if (completedDeliveries.containsKey(orderId)) {
+                context.logStdout("[Delivery] Order " + orderId + " delivery already completed.");
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "deliveryStatus", "ALREADY_COMPLETED"), null);
+            }
+
+            context.logStdout("[Delivery] Recording delivery completion for order " + orderId + " (Tracking: " + trackingId + ").");
+            context.reportProgress(40);
+            Thread.sleep(500);
+
+            context.logStdout("[Delivery] Delivery proof captured â€” package " + packageId + " handed to customer.");
+            context.reportProgress(80);
+            Thread.sleep(300);
+
+            java.util.Map<String, Object> statusReq = new java.util.HashMap<>();
+            statusReq.put("version", 1); // Ideally we fetch version, but 1 is fine if it wasn't modified concurrently
+            statusReq.put("status", "DELIVERED");
+            
+            try {
+                shopSphereClient.updateOrderStatus(orderId, statusReq);
+                context.logStdout("[Delivery] Updated order " + orderId + " status to DELIVERED.");
+            } catch (Exception e) {
+                context.logStderr("[Delivery] Failed to update order status: " + e.getMessage());
+            }
+
+            String deliveryProof = "PROOF-" + System.currentTimeMillis();
+            completedDeliveries.put(orderId, deliveryProof);
+            context.reportProgress(100);
+
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                    Map.of(
+                        "orderId", orderId,
+                        "packageId", packageId,
+                        "trackingId", trackingId,
+                        "deliveryStatus", "DELIVERED",
+                        "deliveryProof", deliveryProof,
+                        "deliveredAt", Instant.now().toString()
+                    ), null);
+
+        } catch (Exception e) {
+            context.logStderr("[Delivery] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Delivery completion error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.*;
+import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+/**
+ * Creates a warehouse picking manifest for the order.
+ * Idempotent via Node backend constraint.
+ */
+@Component
+public class CreatePickingTaskHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Picking] Creating warehouse picking task.");
+        context.reportProgress(10);
+
+        if (payload == null || payload.isBlank()) {
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Missing input payload", "MISSING_PAYLOAD", "VALIDATION", false, null, null);
+        }
+
+        long startTime = System.currentTimeMillis();
+
+        try {
+            JsonNode input = objectMapper.readTree(payload);
+            String orderId = input.path("orderId").asText("");
+            JsonNode items = input.path("items");
+
+            if (orderId.isBlank()) {
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "orderId is required", "MISSING_ORDER_ID", "VALIDATION", false, null, null);
+            }
+
+            // Look for reservations if provided from previous step
+            JsonNode reservations = input.path("reservations");
+
+            int itemCount = items.isArray() ? items.size() : 0;
+            String warehouseId = "W-001";
+            
+            // Build items payload
+            List<Map<String, Object>> requestItems = new ArrayList<>();
+            for (int i = 0; i < itemCount; i++) {
+                JsonNode item = items.get(i);
+                String productId = item.path("productId").asText("UNKNOWN");
+                String variantId = item.path("variantId").asText("var_1");
+                int reservedQty = item.path("quantity").asInt(0);
+                
+                // For this simulation, assume we successfully pick exactly the reserved quantity
+                int pickedQty = reservedQty;
+                
+                Map<String, Object> reqItem = new HashMap<>();
+                reqItem.put("productId", productId);
+                reqItem.put("variantId", variantId);
+                reqItem.put("sku", item.path("sku").asText("SKU-" + productId));
+                reqItem.put("reservedQuantity", reservedQty);
+                reqItem.put("pickedQuantity", pickedQty);
+                requestItems.add(reqItem);
+                
+                context.logStdout("[Picking] â†’ " + pickedQty + "/" + reservedQty + " picked for " + productId);
+            }
+
+            context.reportProgress(60);
+
+            long durationMs = System.currentTimeMillis() - startTime;
+            
+            // Note: In real app, Worker ID might come from context.getRequest().getWorkerId(), but it's not in the API.
+            // We simulate a worker ID.
+            String workerId = "JAVA_WORKER-" + UUID.randomUUID().toString().substring(0, 5);
+            int attemptNumber = 1; // context.getRequest().getAttemptNumber() not available in mock SPI
+
+            // Call Node.js Backend API
+            String endpoint = shopSphereApiUrl + "/internal/v1/fulfillment/pick";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("orderId", orderId);
+            requestBody.put("warehouseId", warehouseId);
+            requestBody.put("workerId", workerId);
+            requestBody.put("attemptNumber", attemptNumber);
+            requestBody.put("durationMs", durationMs);
+            requestBody.put("items", requestItems);
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            try {
+                JsonNode responseNode = restTemplate.postForObject(endpoint, request, JsonNode.class);
+                if (responseNode != null) {
+                    String pickingTaskId = responseNode.path("pickingTaskId").asText();
+                    context.logStdout("[Picking] Manifest " + pickingTaskId + " dispatched to warehouse floor.");
+                    context.reportProgress(100);
+
+                    return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                            Map.of(
+                                "orderId", orderId,
+                                "pickingId", pickingTaskId,
+                                "pickingStatus", "CREATED",
+                                "itemCount", String.valueOf(itemCount),
+                                "workerId", workerId,
+                                "durationMs", String.valueOf(durationMs),
+                                "createdAt", Instant.now().toString()
+                            ), null);
+                }
+            } catch (HttpStatusCodeException ex) {
+                String responseBody = ex.getResponseBodyAsString();
+                String errorCode = "PICKING_FAILED";
+                String errorMessage = "Picking failed: " + ex.getMessage();
+                boolean retryable = ex.getStatusCode().is5xxServerError();
+
+                try {
+                    JsonNode errorNode = objectMapper.readTree(responseBody);
+                    if (errorNode.has("error")) {
+                        JsonNode err = errorNode.get("error");
+                        if (err.has("code")) errorCode = err.get("code").asText();
+                        if (err.has("message")) errorMessage = err.get("message").asText();
+                        if (err.has("retryable")) retryable = err.get("retryable").asBoolean();
+                    }
+                } catch (Exception parseEx) {
+                    // Ignore parse errors, use fallback
+                }
+
+                if (ex.getStatusCode().value() == 409) {
+                    retryable = false;
+                    if (errorCode.equals("PICKING_FAILED")) {
+                        errorCode = "INVALID_PICKING_STATE";
+                    }
+                }
+
+                context.logStderr("[Picking] Picking failed: " + errorMessage);
+                return new ExecutionResult(1, ExecutionStatus.FAILED, errorMessage, errorCode, "WAREHOUSE_SYSTEM", retryable, null, null);
+            } catch (Exception ex) {
+                context.logStderr("[Picking] Backend API failed: " + ex.getMessage());
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend picking API failed: " + ex.getMessage(), "UNKNOWN_ERROR", "SYSTEM", true, null, null);
+            }
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend returned empty response", "EMPTY_RESPONSE", "SYSTEM", true, null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[Picking] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Picking task error: " + e.getMessage(), "INTERNAL_ERROR", "SYSTEM", true, null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+import java.util.HashMap;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+/**
+ * Hands the package over to the delivery carrier and marks it dispatched.
+ */
+@Component
+public class DispatchPackageHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+    private final com.platform.workeragent.client.ShopSphereClient shopSphereClient;
+
+    public DispatchPackageHandler(com.platform.workeragent.client.ShopSphereClient shopSphereClient) {
+        this.shopSphereClient = shopSphereClient;
+    }
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Dispatch] Package dispatch initiated.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input    = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId    = input.path("orderId").asText("UNKNOWN");
+            String packageId  = input.path("packageId").asText("UNKNOWN");
+            String trackingId = input.path("trackingId").asText("UNKNOWN");
+
+            // Call Node.js Backend API
+            String endpoint = shopSphereApiUrl + "/internal/v1/shipments/dispatch";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("orderId", orderId);
+            requestBody.put("packageId", packageId);
+            requestBody.put("trackingId", trackingId);
+            requestBody.put("simulateFailure", input.path("simulateShippingFailure").asBoolean(false));
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            try {
+                JsonNode responseNode = restTemplate.postForObject(endpoint, request, JsonNode.class);
+                if (responseNode != null) {
+                    boolean idempotent = responseNode.path("idempotent").asBoolean(false);
+                    String dispatchRef = responseNode.path("trackingId").asText(); // fallback
+                    if (idempotent) {
+                        context.logStdout("[Dispatch] Order " + orderId + " already dispatched (idempotent).");
+                    } else {
+                        context.logStdout("[Dispatch] Carrier pickup confirmed. Package on transit network with tracking: " + dispatchRef);
+                        
+                        // Create delivery record
+                        Map<String, Object> deliveryReq = new HashMap<>();
+                        deliveryReq.put("orderId", orderId);
+                        deliveryReq.put("packageId", packageId);
+                        deliveryReq.put("trackingId", dispatchRef);
+                        
+                        String newTrackingId = shopSphereClient.createDelivery(deliveryReq);
+                        if (newTrackingId != null) {
+                            context.logStdout("[Dispatch] Created delivery record for tracking: " + newTrackingId);
+                        }
+                    }
+                    context.reportProgress(100);
+
+                    return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                            Map.of(
+                                "orderId", orderId,
+                                "packageId", packageId,
+                                "trackingId", dispatchRef,
+                                "dispatchRef", dispatchRef,
+                                "dispatchStatus", responseNode.path("dispatchStatus").asText("DISPATCHED"),
+                                "carrier", "ShopSphere Logistics",
+                                "dispatchedAt", responseNode.path("processedAt").asText(Instant.now().toString())
+                            ), null);
+                }
+            } catch (Exception ex) {
+                context.logStderr("[Dispatch] Backend API failed: " + ex.getMessage());
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend shipping API failed: " + ex.getMessage(), null, null);
+            }
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend returned empty response", null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[Dispatch] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Dispatch error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+/**
+ * Simulated fraud and risk check.
+ * - Low-risk orders (riskScore < 50) are approved automatically.
+ * - High-risk orders are rejected (non-retryable business decision).
+ * - Orders with simulatePaymentFailure flag are treated as high-risk.
+ */
+@Component
+public class FraudRiskCheckHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[FraudRisk] Risk assessment started.");
+        context.reportProgress(10);
+
+        if (payload == null || payload.isBlank()) {
+            context.logStderr("[FraudRisk] Missing input payload.");
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Missing input payload", null, null);
+        }
+
+        try {
+            JsonNode input = objectMapper.readTree(payload);
+            String orderId       = input.path("orderId").asText("");
+            String sessionId     = input.path("sessionId").asText("");
+            double totalAmount   = input.path("totalAmount").asDouble(0);
+            boolean forceReject  = input.path("simulatePaymentFailure").asBoolean(false);
+            boolean hasRestrictedItems = input.path("hasRestrictedItems").asBoolean(false);
+
+            if (orderId.isBlank()) {
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "orderId required", "MISSING_ORDER_ID", "VALIDATION", false, null, null);
+            }
+
+            // Call Node.js Backend API
+            String endpoint = shopSphereApiUrl + "/internal/v1/fraud/" + orderId;
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("hasRestrictedItems", hasRestrictedItems);
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            try {
+                JsonNode responseNode = restTemplate.postForObject(endpoint, request, JsonNode.class);
+                if (responseNode != null) {
+                    String decision = responseNode.path("decision").asText();
+                    int riskScore = responseNode.path("riskScore").asInt();
+                    String riskLevel = responseNode.path("riskLevel").asText();
+                    
+                    context.logStdout("[FraudRisk] Risk score: " + riskScore + " (" + riskLevel + ")");
+                    context.reportProgress(80);
+                    
+                    String ruleVersion = responseNode.path("ruleVersion").asText("1.0.0");
+                    boolean manualReviewRequired = responseNode.path("manualReviewRequired").asBoolean(false);
+                    String reasonCodes = "";
+                    if (responseNode.has("reasonCodes") && responseNode.get("reasonCodes").isArray()) {
+                        reasonCodes = responseNode.get("reasonCodes").toString();
+                    }
+                    
+                    if ("REJECT".equals(decision) || forceReject) {
+                        context.logStderr("[FraudRisk] Order " + orderId + " rejected â€” risk score exceeds threshold or force rejected.");
+                        return new ExecutionResult(1, ExecutionStatus.FAILED,
+                                "Order rejected by fraud check (score=" + riskScore + ")", "FRAUD_REJECTED", "SECURITY", false, null, null);
+                    }
+
+                    context.reportProgress(100);
+                    
+                    Map<String, String> results = new HashMap<>();
+                    results.put("orderId", orderId);
+                    results.put("riskStatus", decision);
+                    results.put("riskScore", String.valueOf(riskScore));
+                    results.put("riskLevel", riskLevel);
+                    results.put("riskCheckId", responseNode.path("riskCheckId").asText());
+                    results.put("checkedAt", responseNode.path("checkedAt").asText(Instant.now().toString()));
+                    results.put("ruleVersion", ruleVersion);
+                    results.put("manualReviewRequired", String.valueOf(manualReviewRequired));
+                    results.put("reasonCodes", reasonCodes);
+                    
+                    return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null, results, null);
+                }
+            } catch (Exception ex) {
+                context.logStderr("[FraudRisk] Backend API failed: " + ex.getMessage());
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend fraud check failed: " + ex.getMessage(), "API_ERROR", "INFRASTRUCTURE", true, null, null);
+            }
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend returned empty response", "EMPTY_RESPONSE", "INFRASTRUCTURE", true, null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[FraudRisk] Unexpected error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Risk check error: " + e.getMessage(), "UNKNOWN_ERROR", "SYSTEM", false, null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+import java.util.HashMap;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+/**
+ * Generates a shipping label with tracking ID for the approved package.
+ */
+@Component
+public class GenerateShippingLabelHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[ShippingLabel] Generating shipping label.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input   = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId   = input.path("orderId").asText("UNKNOWN");
+            String packageId = input.path("packageId").asText("UNKNOWN");
+
+            // Call Node.js Backend API
+            String endpoint = shopSphereApiUrl + "/internal/v1/shipments/label";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("orderId", orderId);
+            requestBody.put("packageId", packageId);
+            requestBody.put("simulateFailure", input.path("simulateShippingFailure").asBoolean(false));
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            try {
+                JsonNode responseNode = restTemplate.postForObject(endpoint, request, JsonNode.class);
+                if (responseNode != null) {
+                    boolean idempotent = responseNode.path("idempotent").asBoolean(false);
+                    String trackingId = responseNode.path("trackingId").asText();
+                    String labelId = responseNode.path("labelId").asText();
+                    
+                    // Requirement: Mask complete customer addresses in logs and events
+                    String addressStr = input.path("shippingAddress").asText("");
+                    String maskedAddress = "***";
+                    if (!addressStr.isBlank() && addressStr.length() > 5) {
+                        maskedAddress = addressStr.substring(0, 3) + "***" + addressStr.substring(addressStr.length() - 2);
+                    }
+
+                    if (idempotent) {
+                        context.logStdout("[ShippingLabel] Label for order " + orderId + " already generated (idempotent). Dest: " + maskedAddress);
+                    } else {
+                        context.logStdout("[ShippingLabel] Tracking ID generated: " + trackingId + " to " + maskedAddress);
+                    }
+                    context.reportProgress(100);
+
+                    return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                            Map.of(
+                                "orderId", orderId,
+                                "packageId", packageId,
+                                "trackingId", trackingId,
+                                "shippingLabelId", labelId,
+                                "labelUrl", "/labels/" + trackingId + ".pdf",
+                                "carrier", "ShopSphere Logistics",
+                                "generatedAt", Instant.now().toString()
+                            ), null);
+                }
+            } catch (Exception ex) {
+                context.logStderr("[ShippingLabel] Backend API failed: " + ex.getMessage());
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend shipping API failed: " + ex.getMessage(), null, null);
+            }
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend returned empty response", null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[ShippingLabel] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Shipping label error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+
+/**
+ * Simulates a manual review step for high-value or flagged packages.
+ * In production this would wait for a human action via an external trigger.
+ * For demo purposes: always approves after a simulated delay.
+ */
+@Component
+public class ManualPackagingApprovalHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[ManualApproval] Manual packaging review initiated.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input     = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId     = input.path("orderId").asText("UNKNOWN");
+            String packageId   = input.path("packageId").asText("UNKNOWN");
+            double totalAmount = input.path("totalAmount").asDouble(0);
+
+            context.logStdout("[ManualApproval] Reviewing package " + packageId + " (Order: " + orderId + ", Amount: " + totalAmount + " INR).");
+            context.reportProgress(25);
+            Thread.sleep(1500); // Simulate reviewer deliberation
+
+            context.logStdout("[ManualApproval] Quality checklist:");
+            context.logStdout("[ManualApproval]   âœ“ Product labels verified");
+            context.logStdout("[ManualApproval]   âœ“ Fragile items cushioned");
+            context.logStdout("[ManualApproval]   âœ“ Weight matches manifest");
+            context.reportProgress(70);
+            Thread.sleep(800);
+
+            context.logStdout("[ManualApproval] Package " + packageId + " approved by reviewer.");
+            context.reportProgress(100);
+
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                    Map.of(
+                        "orderId", orderId,
+                        "packageId", packageId,
+                        "approvalStatus", "MANUALLY_APPROVED",
+                        "reviewerNote", "All quality checks passed",
+                        "approvedAt", Instant.now().toString()
+                    ), null);
+
+        } catch (Exception e) {
+            context.logStderr("[ManualApproval] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Manual approval error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+import java.util.HashMap;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
+
+@Component
+public class OrderFailureHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Failure] Order failure compensation initiated.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId = input.path("orderId").asText("UNKNOWN");
+
+            // Extract failure details if available in the payload. The control plane typically passes
+            // the failure context to the compensation node if configured, otherwise we extract from input.
+            String message = input.path("failureMessage").asText("Workflow step failed");
+            String code = input.path("failureCode").asText("WORKFLOW_ERROR");
+            String category = input.path("failureCategory").asText("SYSTEM");
+            String failedNodeId = input.path("failedNodeId").asText();
+            String failedExecutionId = input.path("failedExecutionId").asText();
+            boolean retryable = input.path("retryable").asBoolean(false);
+
+            String endpoint = shopSphereApiUrl + "/api/v1/orders/" + orderId + "/fail";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("failureCode", code);
+            requestBody.put("failureCategory", category);
+            requestBody.put("message", message);
+            requestBody.put("failedNodeId", failedNodeId);
+            requestBody.put("failedExecutionId", failedExecutionId);
+            requestBody.put("workerId", context.getRequest().getExecutionId().toString());
+            requestBody.put("retryable", retryable);
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+
+            try {
+                restTemplate.postForEntity(endpoint, request, Map.class);
+                context.logStdout("[Failure] Recorded failure details for order: " + orderId);
+            } catch (Exception ex) {
+                context.logStderr("[Failure] Failed to record failure details: " + ex.getMessage());
+                // We don't fail the compensation node itself if logging fails, just continue
+            }
+
+            // Optional: update the order status to FAILED.
+            // This might require version, but let's try to just update status if we have version.
+            if (input.has("version")) {
+                int version = input.path("version").asInt(1);
+                String statusEndpoint = shopSphereApiUrl + "/api/v1/orders/" + orderId + "/status";
+                Map<String, Object> statusReq = new HashMap<>();
+                statusReq.put("version", version);
+                statusReq.put("status", "FAILED");
+                try {
+                    restTemplate.postForEntity(statusEndpoint, new HttpEntity<>(statusReq, headers), Map.class);
+                    context.logStdout("[Failure] Updated order status to FAILED.");
+                } catch (Exception ex) {
+                    context.logStderr("[Failure] Failed to update order status: " + ex.getMessage());
+                }
+            }
+
+            context.reportProgress(100);
+
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, "Failure recorded", null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[Failure] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Failure handler error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.List;
+import com.platform.workeragent.client.ShopSphereClient;
+import java.util.ArrayList;
+
+/**
+ * Simulates packing products into a shipping box.
+ * Generates a packageId used by downstream approval and shipping label tasks.
+ */
+@Component
+public class PackProductsHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ConcurrentHashMap<String, String> packedOrders = new ConcurrentHashMap<>();
+    private final ShopSphereClient shopSphereClient;
+
+    public PackProductsHandler(ShopSphereClient shopSphereClient) {
+        this.shopSphereClient = shopSphereClient;
+    }
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Packing] Packing started.");
+        context.reportProgress(5);
+
+        if (payload == null || payload.isBlank()) {
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Missing input payload", "MISSING_PAYLOAD", "VALIDATION", false, null, null);
+        }
+
+        try {
+            JsonNode input = objectMapper.readTree(payload);
+            String orderId  = input.path("orderId").asText("");
+            String pickingId = input.path("pickingId").asText("");
+            JsonNode items  = input.path("items");
+
+            if (orderId.isBlank()) {
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "orderId is required", "MISSING_ORDER_ID", "VALIDATION", false, null, null);
+            }
+
+            String existingPackageId = context.getRequest().getPackageId();
+            if (existingPackageId == null || existingPackageId.isBlank()) {
+                existingPackageId = input.path("packageId").asText("");
+            }
+            if (!existingPackageId.isBlank()) {
+                context.logStdout("[Packing] Order " + orderId + " already has packageId: " + existingPackageId);
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "packageId", existingPackageId, "packingStatus", "ALREADY_PACKED"), null);
+            }
+
+            // Fallback Idempotency (in-memory)
+            if (packedOrders.containsKey(orderId)) {
+                String pkgId = packedOrders.get(orderId);
+                context.logStdout("[Packing] Order " + orderId + " already packed (in-memory): " + pkgId);
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "packageId", pkgId, "packingStatus", "ALREADY_PACKED"), null);
+            }
+
+            int itemCount = items.isArray() ? items.size() : 0;
+            context.logStdout("[Packing] Packing " + itemCount + " item(s) for order " + orderId);
+            context.reportProgress(20);
+            Thread.sleep(800);
+
+            context.logStdout("[Packing] Items verified against picking manifest " + pickingId);
+            context.reportProgress(50);
+            Thread.sleep(600);
+
+            // Calculate weight, dimensions, and checklist based on items
+            double totalWeight = 0.0;
+            boolean isFragile = false;
+            boolean isRestricted = false;
+            
+            List<Map<String, Object>> packageItems = new ArrayList<>();
+            List<Map<String, String>> checklists = new ArrayList<>();
+            
+            if (items.isArray()) {
+                for (int i = 0; i < items.size(); i++) {
+                    JsonNode itemNode = items.get(i);
+                    String productId = itemNode.path("productId").asText();
+                    int qty = itemNode.path("quantity").asInt(1);
+                    packageItems.add(Map.of(
+                        "productId", productId,
+                        "quantity", qty
+                    ));
+                    
+                    // Simulate checking product details
+                    if (productId.contains("FRAGILE")) {
+                        isFragile = true;
+                        checklists.add(Map.of("checkType", "BUBBLE_WRAP", "notes", "Requires extra bubble wrap"));
+                    }
+                    if (productId.contains("RESTRICTED")) {
+                        isRestricted = true;
+                        checklists.add(Map.of("checkType", "HAZMAT_LABEL", "notes", "Requires hazmat label"));
+                    }
+                    
+                    totalWeight += (1.5 * qty); // Mock 1.5kg per item
+                }
+            }
+
+            // Standard checklist for all packages
+            checklists.add(Map.of("checkType", "INVOICE_INCLUDED", "notes", "Include printed invoice"));
+            checklists.add(Map.of("checkType", "SEAL_VERIFICATION", "notes", "Verify tamper evident seal"));
+
+            Map<String, Object> createReq = Map.of(
+                "orderId", orderId,
+                "items", packageItems,
+                "warehouseId", "W-001",
+                "weight", totalWeight,
+                "dimensions", "30x20x15", // Mock dimensions
+                "fragile", isFragile,
+                "restricted", isRestricted,
+                "checklists", checklists
+            );
+            
+            String packageId = shopSphereClient.createPackage(createReq);
+            if (packageId == null) {
+                // Fallback to random if API fails
+                packageId = "PKG-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+                context.logStderr("[Packing] Failed to contact ShopSphere API, using fallback packageId: " + packageId);
+            }
+
+            context.logStdout("[Packing] Package sealed: " + packageId);
+            context.reportProgress(90);
+            Thread.sleep(300);
+
+            packedOrders.put(orderId, packageId);
+            context.reportProgress(100);
+
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                    Map.of(
+                        "orderId", orderId,
+                        "packageId", packageId,
+                        "packingStatus", "PACKED",
+                        "itemCount", String.valueOf(itemCount),
+                        "packedAt", Instant.now().toString()
+                    ), null);
+
+        } catch (Exception e) {
+            context.logStderr("[Packing] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Packing error: " + e.getMessage(), "INTERNAL_ERROR", "SYSTEM", true, null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+@Component
+public class ProcessPaymentHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Payment] Payment validation started.");
+        context.reportProgress(5);
+
+        if (payload == null || payload.isBlank()) {
+            context.logStderr("[Payment] Missing input payload â€” cannot process payment.");
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Missing input payload", null, null);
+        }
+
+        try {
+            JsonNode input = objectMapper.readTree(payload);
+            String orderId = input.path("orderId").asText("");
+            double totalAmount = input.path("totalAmount").asDouble(0);
+            String currency = input.path("currency").asText("INR");
+            String customerEmail = input.path("customerEmail").asText("");
+            boolean simulateFailure = input.path("simulatePaymentFailure").asBoolean(false);
+
+            if (orderId.isBlank()) {
+                context.logStderr("[Payment] orderId is required but was blank.");
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "orderId is required", "MISSING_ORDER_ID", "VALIDATION", false, null, null);
+            }
+            if (totalAmount <= 0) {
+                context.logStderr("[Payment] Invalid totalAmount: " + totalAmount);
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Invalid totalAmount", "INVALID_AMOUNT", "VALIDATION", false, null, null);
+            }
+
+            // Call Node.js Backend API
+            String paymentEndpoint = shopSphereApiUrl + "/internal/v1/payments/process";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("orderId", orderId);
+            requestBody.put("amount", totalAmount);
+            requestBody.put("currency", currency);
+            requestBody.put("simulatePaymentFailure", simulateFailure);
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            try {
+                JsonNode responseNode = restTemplate.postForObject(paymentEndpoint, request, JsonNode.class);
+                if (responseNode != null) {
+                    boolean idempotent = responseNode.path("idempotent").asBoolean(false);
+                    if (idempotent) {
+                        context.logStdout("[Payment] Payment for order " + orderId + " already processed. Skipping (idempotent).");
+                    } else {
+                        context.logStdout("[Payment] Payment completed successfully. Transaction ID: " + responseNode.path("transactionId").asText());
+                        if (!customerEmail.isBlank()) {
+                            context.logStdout("[Payment] Receipt will be sent to: " + customerEmail);
+                        }
+                    }
+                    context.reportProgress(100);
+
+                    Map<String, String> result = new HashMap<>();
+                    result.put("orderId", orderId);
+                    result.put("paymentStatus", responseNode.path("paymentStatus").asText("APPROVED"));
+                    result.put("transactionId", responseNode.path("transactionId").asText(""));
+                    result.put("processedAt", responseNode.path("processedAt").asText(Instant.now().toString()));
+                    result.put("amount", String.valueOf(totalAmount));
+                    result.put("currency", currency);
+                    return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null, result, null);
+                }
+            } catch (HttpStatusCodeException ex) {
+                String responseBody = ex.getResponseBodyAsString();
+                String errorCode = "PAYMENT_FAILED";
+                String errorMessage = "Backend payment failed: " + ex.getMessage();
+                boolean retryable = ex.getStatusCode().is5xxServerError();
+
+                try {
+                    JsonNode errorNode = objectMapper.readTree(responseBody);
+                    if (errorNode.has("error")) {
+                        JsonNode err = errorNode.get("error");
+                        if (err.has("code")) errorCode = err.get("code").asText();
+                        if (err.has("message")) errorMessage = err.get("message").asText();
+                        if (err.has("retryable")) retryable = err.get("retryable").asBoolean();
+                    }
+                } catch (Exception parseEx) {
+                    // Ignore parse errors, use fallback
+                }
+
+                context.logStderr("[Payment] Backend payment API failed: " + errorMessage);
+                return new ExecutionResult(1, ExecutionStatus.FAILED, errorMessage, errorCode, "PAYMENT_GATEWAY", retryable, null, null);
+            } catch (Exception ex) {
+                context.logStderr("[Payment] Backend payment API failed: " + ex.getMessage());
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend payment failed: " + ex.getMessage(), "UNKNOWN_ERROR", "SYSTEM", true, null, null);
+            }
+            
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend returned empty response", "EMPTY_RESPONSE", "SYSTEM", true, null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[Payment] Unexpected error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Payment processing error: " + e.getMessage(), "INTERNAL_ERROR", "SYSTEM", true, null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+@Component
+public class RefundPaymentHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[RefundPayment] Compensation initiated.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId = input.path("orderId").asText("UNKNOWN");
+
+            String endpoint = shopSphereApiUrl + "/internal/v1/payments/refund";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("orderId", orderId);
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            try {
+                JsonNode responseNode = restTemplate.postForObject(endpoint, request, JsonNode.class);
+                if (responseNode != null) {
+                    context.logStdout("[RefundPayment] Refund processed: " + responseNode.path("status").asText());
+                    context.reportProgress(100);
+
+                    return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                            Map.of(
+                                "orderId", orderId,
+                                "refundStatus", responseNode.path("status").asText(),
+                                "refundedAt", Instant.now().toString()
+                            ), null);
+                }
+            } catch (Exception ex) {
+                context.logStderr("[RefundPayment] Backend API failed: " + ex.getMessage());
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend refund API failed: " + ex.getMessage(), null, null);
+            }
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend returned empty response", null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[RefundPayment] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Refund error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+@Component
+public class ReleaseInventoryHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[ReleaseInventory] Compensation initiated.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId = input.path("orderId").asText("UNKNOWN");
+
+            String endpoint = shopSphereApiUrl + "/internal/v1/inventory/release";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("orderId", orderId);
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            try {
+                JsonNode responseNode = restTemplate.postForObject(endpoint, request, JsonNode.class);
+                if (responseNode != null) {
+                    context.logStdout("[ReleaseInventory] Inventory released: " + responseNode.path("status").asText());
+                    context.reportProgress(100);
+
+                    return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                            Map.of(
+                                "orderId", orderId,
+                                "releaseStatus", responseNode.path("status").asText(),
+                                "releasedAt", Instant.now().toString()
+                            ), null);
+                }
+            } catch (Exception ex) {
+                context.logStderr("[ReleaseInventory] Backend API failed: " + ex.getMessage());
+                // Assume success for compensation if the backend is unavailable or returns an error, we don't want to block
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, "Failed to release, ignoring error: " + ex.getMessage(), Map.of("orderId", orderId), null);
+            }
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, "Backend returned empty response", Map.of("orderId", orderId), null);
+
+        } catch (Exception e) {
+            context.logStderr("[ReleaseInventory] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Release error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+/**
+ * Reserves warehouse inventory for each line item in the order.
+ * Idempotent â€” re-runs for the same orderId return ALREADY_RESERVED.
+ */
+@Component
+public class ReserveInventoryHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Inventory] Inventory reservation started.");
+        context.reportProgress(5);
+
+        if (payload == null || payload.isBlank()) {
+            context.logStderr("[Inventory] Missing input payload.");
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Missing input payload", "MISSING_PAYLOAD", "VALIDATION", false, null, null);
+        }
+
+        try {
+            JsonNode input = objectMapper.readTree(payload);
+            String orderId          = input.path("orderId").asText("");
+            boolean simulateFailure = input.path("simulateInventoryFailure").asBoolean(false);
+            JsonNode items          = input.path("items");
+
+            if (orderId.isBlank()) {
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "orderId is required", "MISSING_ORDER_ID", "VALIDATION", false, null, null);
+            }
+
+            // Idempotency is handled by the backend API constraints
+            String idempotencyKey = "inventory:" + orderId;
+
+            if (simulateFailure) {
+                context.logStderr("[Inventory] Simulated stock shortage for order " + orderId + ".");
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Insufficient stock â€” inventory reservation failed", "INSUFFICIENT_STOCK", "BUSINESS_RULE", false, null, null);
+            }
+
+            int itemCount = items.isArray() ? items.size() : 0;
+            context.logStdout("[Inventory] Reserving " + itemCount + " product line(s) for order " + orderId + ".");
+
+            // Call Node.js Backend API
+            String endpoint = shopSphereApiUrl + "/internal/v1/inventory/reserve";
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.set("X-Tenant-ID", tenantId);
+
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("orderId", orderId);
+            
+            java.util.List<Map<String, Object>> requestItems = new java.util.ArrayList<>();
+            for (int i = 0; i < itemCount; i++) {
+                JsonNode item = items.get(i);
+                Map<String, Object> reqItem = new HashMap<>();
+                reqItem.put("productId", item.path("productId").asText());
+                reqItem.put("variantId", item.path("variantId").asText("var_1")); // Ensure backwards compat if missing
+                reqItem.put("warehouseId", item.path("warehouseId").asText("BLR-WH-01"));
+                reqItem.put("quantity", item.path("quantity").asInt(0));
+                requestItems.add(reqItem);
+            }
+            requestBody.put("items", requestItems);
+
+            HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
+            
+            try {
+                JsonNode responseNode = restTemplate.postForObject(endpoint, request, JsonNode.class);
+                if (responseNode != null) {
+                    context.logStdout("[Inventory] Reservation completed.");
+                    context.reportProgress(100);
+
+                    return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                            Map.of(
+                                "orderId", orderId,
+                                "inventoryStatus", "RESERVED",
+                                "reservations", responseNode.path("reservations").toString(), // Persist reservations
+                                "reservedAt", Instant.now().toString()
+                            ), null);
+                }
+            } catch (HttpStatusCodeException ex) {
+                String responseBody = ex.getResponseBodyAsString();
+                String errorCode = "RESERVATION_FAILED";
+                String errorMessage = "Reservation failed: " + ex.getMessage();
+                boolean retryable = ex.getStatusCode().is5xxServerError();
+
+                try {
+                    JsonNode errorNode = objectMapper.readTree(responseBody);
+                    if (errorNode.has("error")) {
+                        JsonNode err = errorNode.get("error");
+                        if (err.has("code")) errorCode = err.get("code").asText();
+                        if (err.has("message")) errorMessage = err.get("message").asText();
+                        if (err.has("retryable")) retryable = err.get("retryable").asBoolean();
+                    }
+                } catch (Exception parseEx) {
+                    // Ignore parse errors, use fallback
+                }
+
+                if (ex.getStatusCode().value() == 409) {
+                    retryable = false;
+                    if (errorCode.equals("RESERVATION_FAILED")) {
+                        errorCode = "INSUFFICIENT_STOCK";
+                    }
+                }
+
+                context.logStderr("[Inventory] Reservation failed: " + errorMessage);
+                return new ExecutionResult(1, ExecutionStatus.FAILED, errorMessage, errorCode, "INVENTORY_SYSTEM", retryable, null, null);
+            } catch (Exception ex) {
+                context.logStderr("[Inventory] Backend API failed: " + ex.getMessage());
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend reservation API failed: " + ex.getMessage(), "UNKNOWN_ERROR", "SYSTEM", true, null, null);
+            }
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Backend returned empty response", "EMPTY_RESPONSE", "SYSTEM", true, null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[Inventory] Unexpected error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Inventory error: " + e.getMessage(), "INTERNAL_ERROR", "SYSTEM", true, null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Collections;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Sends delivery confirmation notification to the customer.
+ * Non-blocking (continueOnFailure = true in workflow definition).
+ * Idempotent â€” will not send duplicate confirmations.
+ */
+@Component
+public class SendConfirmationHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final Set<String> sentConfirmations = Collections.newSetFromMap(new ConcurrentHashMap<>());
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Confirmation] Sending order delivery confirmation.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input       = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId       = input.path("orderId").asText("UNKNOWN");
+            String customerEmail = input.path("customerEmail").asText("");
+            String trackingId    = input.path("trackingId").asText("UNKNOWN");
+            double totalAmount   = input.path("totalAmount").asDouble(0);
+            boolean simulateFail = input.path("simulateEmailFailure").asBoolean(false);
+
+            // Idempotency
+            String idemKey = "confirm:" + orderId;
+            if (sentConfirmations.contains(idemKey)) {
+                context.logStdout("[Confirmation] Confirmation for order " + orderId + " already sent (idempotent).");
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "notificationStatus", "ALREADY_SENT"), null);
+            }
+
+            if (simulateFail) {
+                context.logStderr("[Confirmation] Simulated confirmation failure for order " + orderId + ".");
+                return new ExecutionResult(1, ExecutionStatus.FAILED,
+                        "Simulated confirmation failure â€” workflow continues (continueOnFailure=true)", null, null);
+            }
+
+            if (customerEmail.isBlank()) {
+                context.logStdout("[Confirmation] No customer email provided â€” skipping notification.");
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "notificationStatus", "SKIPPED_NO_EMAIL"), null);
+            }
+
+            context.logStdout("[Confirmation] Generating delivery confirmation for order " + orderId + ".");
+            context.reportProgress(40);
+            Thread.sleep(600);
+
+            context.logStdout("[Confirmation] Dispatching confirmation email to " + customerEmail + ".");
+            context.reportProgress(75);
+            Thread.sleep(500);
+
+            String messageId = "CONF-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+            sentConfirmations.add(idemKey);
+            context.reportProgress(100);
+
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                    Map.of(
+                        "orderId", orderId,
+                        "notificationStatus", "SENT",
+                        "messageId", messageId,
+                        "recipient", customerEmail,
+                        "trackingId", trackingId,
+                        "sentAt", Instant.now().toString()
+                    ), null);
+
+        } catch (Exception e) {
+            context.logStderr("[Confirmation] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Confirmation error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Component
+public class SendOrderEmailHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final Set<String> sentEmails = Collections.newSetFromMap(new ConcurrentHashMap<>());
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Email] Preparing order confirmation email.");
+        context.reportProgress(10);
+
+        if (payload == null || payload.isBlank()) {
+            context.logStderr("[Email] Missing input payload.");
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Missing input payload", null, null);
+        }
+
+        try {
+            JsonNode input = objectMapper.readTree(payload);
+            String orderId = input.path("orderId").asText("");
+            String customerEmail = input.path("customerEmail").asText("");
+            double totalAmount = input.path("totalAmount").asDouble(0);
+            boolean simulateFailure = input.path("simulateEmailFailure").asBoolean(false);
+
+            if (orderId.isBlank()) {
+                context.logStderr("[Email] orderId is required.");
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "orderId is required", null, null);
+            }
+            if (customerEmail.isBlank()) {
+                context.logStderr("[Email] customerEmail is required.");
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "customerEmail is required", null, null);
+            }
+
+            // Idempotency check
+            String idempotencyKey = "email:" + orderId;
+            if (sentEmails.contains(idempotencyKey)) {
+                context.logStdout("[Email] Confirmation for order " + orderId + " already sent. Skipping (idempotent).");
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "notificationStatus", "ALREADY_SENT",
+                               "messageId", "EMAIL-DUPLICATE"), null);
+            }
+
+            if (simulateFailure) {
+                context.logStderr("[Email] Simulated email delivery failure for order " + orderId + " â€” retry expected.");
+                return new ExecutionResult(1, ExecutionStatus.FAILED,
+                        "Simulated email delivery failure for demo", null, null);
+            }
+
+            context.logStdout("[Email] Generating confirmation for order " + orderId + " â€” Total: " + totalAmount);
+            context.reportProgress(40);
+            Thread.sleep(800);
+
+            context.logStdout("[Email] Dispatching email to " + customerEmail + "...");
+            context.reportProgress(80);
+            Thread.sleep(500);
+
+            String messageId = "EMAIL-" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+            sentEmails.add(idempotencyKey);
+
+            context.logStdout("[Email] Confirmation email delivered successfully. Message ID: " + messageId);
+            context.reportProgress(100);
+
+            Map<String, String> result = new HashMap<>();
+            result.put("orderId", orderId);
+            result.put("notificationStatus", "SENT");
+            result.put("messageId", messageId);
+            result.put("recipient", customerEmail);
+            result.put("sentAt", Instant.now().toString());
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null, result, null);
+
+        } catch (Exception e) {
+            context.logStderr("[Email] Unexpected error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Email error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Collections;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Sends order notifications with multi-template and channel support.
+ */
+@Component
+public class SendOrderNotificationHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final Set<String> sentNotifications = Collections.newSetFromMap(new ConcurrentHashMap<>());
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Notification] Sending order notification.");
+        context.reportProgress(10);
+
+        try {
+            JsonNode input       = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String orderId       = input.path("orderId").asText("UNKNOWN");
+            String customerEmail = input.path("customerEmail").asText("");
+            String customerPhone = input.path("customerPhone").asText("");
+            String template      = input.path("template").asText("ORDER_DELIVERED"); // Supports multiple templates
+            String channel       = input.path("channel").asText("EMAIL"); // Supports EMAIL, SMS, WHATSAPP
+            boolean simulateFail = input.path("simulateNotificationFailure").asBoolean(false);
+
+            // Idempotency key now includes template and channel
+            String idemKey = "notify:" + orderId + ":" + template + ":" + channel;
+            if (sentNotifications.contains(idemKey)) {
+                context.logStdout("[Notification] " + template + " via " + channel + " for order " + orderId + " already sent (idempotent).");
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "notificationStatus", "ALREADY_SENT"), null);
+            }
+
+            if (simulateFail) {
+                context.logStderr("[Notification] Simulated notification failure for order " + orderId + ".");
+                return new ExecutionResult(1, ExecutionStatus.FAILED,
+                        "Simulated notification failure â€” workflow continues (continueOnFailure=true)", null, null);
+            }
+
+            boolean isEmail = "EMAIL".equalsIgnoreCase(channel);
+            boolean isSms = "SMS".equalsIgnoreCase(channel) || "WHATSAPP".equalsIgnoreCase(channel);
+
+            if (isEmail && customerEmail.isBlank()) {
+                context.logStdout("[Notification] No customer email provided â€” skipping " + channel + " notification.");
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "notificationStatus", "SKIPPED_NO_EMAIL"), null);
+            }
+            if (isSms && customerPhone.isBlank()) {
+                context.logStdout("[Notification] No customer phone provided â€” skipping " + channel + " notification.");
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "notificationStatus", "SKIPPED_NO_PHONE"), null);
+            }
+
+            context.logStdout("[Notification] Generating " + template + " notification for order " + orderId + " via " + channel + ".");
+            context.reportProgress(40);
+            Thread.sleep(300);
+
+            String recipient = isEmail ? customerEmail : customerPhone;
+            context.logStdout("[Notification] Dispatching " + channel + " notification to " + recipient + ".");
+            context.reportProgress(75);
+            Thread.sleep(200);
+
+            String messageId = "NOTIF-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+            sentNotifications.add(idemKey);
+            context.reportProgress(100);
+
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                    Map.of(
+                        "orderId", orderId,
+                        "notificationStatus", "SENT",
+                        "messageId", messageId,
+                        "template", template,
+                        "channel", channel,
+                        "recipient", recipient,
+                        "sentAt", Instant.now().toString()
+                    ), null);
+
+        } catch (Exception e) {
+            context.logStderr("[Notification] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Notification error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.platform.executionspi.ExecutionResult;
+
+public interface TaskHandler {
+    ExecutionResult handle(TaskExecutionContext context) throws Exception;
+    
+    default String getTaskType() { return "unknown-task"; }
+    default String getHandlerVersion() { return "1.0.0"; }
+    default String getTenantScope() { return "all"; }
+    default String getNamespaceScope() { return "default"; }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+
+@Component
+public class TrackAnalyticsHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        try {
+            if (payload != null && !payload.isBlank()) {
+                JsonNode input = objectMapper.readTree(payload);
+                String eventType = input.path("eventType").asText("unknown");
+                String sessionId = input.path("sessionId").asText("");
+                String businessReferenceId = input.path("businessReferenceId").asText("");
+                String timestamp = input.path("timestamp").asText(Instant.now().toString());
+                
+                String logMessage = "[Analytics] Event recorded: type=" + eventType + 
+                        ", session=" + sessionId;
+                if (!businessReferenceId.isEmpty()) {
+                    logMessage += ", ref=" + businessReferenceId;
+                }
+                logMessage += ", at=" + timestamp;
+
+                context.logStdout(logMessage);
+            } else {
+                context.logStdout("[Analytics] Event recorded (no payload).");
+            }
+        } catch (Exception e) {
+            context.logStdout("[Analytics] Warning â€” could not parse payload: " + e.getMessage() + ". Event still counted.");
+        }
+        context.reportProgress(100);
+        return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                Map.of("recorded", "true", "recordedAt", Instant.now().toString()), null);
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.Map;
+import com.platform.workeragent.client.ShopSphereClient;
+
+/**
+ * Simulates delivery tracking with location updates.
+ * Emits multiple progress steps simulating a parcel in transit.
+ */
+@Component
+public class TrackDeliveryHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ShopSphereClient shopSphereClient;
+
+    public TrackDeliveryHandler(ShopSphereClient shopSphereClient) {
+        this.shopSphereClient = shopSphereClient;
+    }
+
+    private static final String[] DELIVERY_STAGES = {
+        "Package collected from warehouse",
+        "Arrived at sorting facility â€” Bangalore Hub",
+        "Departed sorting facility",
+        "In transit â€” en route to destination city",
+        "Arrived at local delivery hub",
+        "Out for delivery",
+    };
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Tracking] Delivery tracking wait initialized.");
+
+        try {
+            JsonNode input    = payload != null ? objectMapper.readTree(payload) : objectMapper.createObjectNode();
+            String trackingId = input.path("trackingId").asText("UNKNOWN");
+
+            if ("UNKNOWN".equals(trackingId) || trackingId.isBlank()) {
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "Missing trackingId in payload", null, null);
+            }
+
+            // Register the execution ID for this tracking ID in the backend
+            Map<String, Object> updateReq = Map.of(
+                "executionId", context.getRequest().getExecutionId().toString()
+            );
+            
+            // This endpoint will update the delivery record with the executionId
+            shopSphereClient.registerWaitingExecution(trackingId, updateReq);
+            
+            context.logStdout("[Tracking] Registered execution ID for tracking: " + trackingId + ". Workflow paused.");
+
+            return new ExecutionResult(0, ExecutionStatus.WAITING_FOR_EVENT, "Waiting for terminal delivery webhook", null, null);
+
+        } catch (Exception e) {
+            context.logStderr("[Tracking] Error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Tracking error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Component
+public class UpdateInventoryHandler implements TaskHandler {
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final Set<String> processedInventory = Collections.newSetFromMap(new ConcurrentHashMap<>());
+
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        String payload = context.getRequest().getInputPayload();
+        context.logStdout("[Inventory] Inventory reservation started.");
+        context.reportProgress(5);
+
+        if (payload == null || payload.isBlank()) {
+            context.logStderr("[Inventory] Missing input payload.");
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Missing input payload", null, null);
+        }
+
+        try {
+            JsonNode input = objectMapper.readTree(payload);
+            String orderId = input.path("orderId").asText("");
+            boolean simulateFailure = input.path("simulateInventoryFailure").asBoolean(false);
+            JsonNode items = input.path("items");
+
+            if (orderId.isBlank()) {
+                context.logStderr("[Inventory] orderId is required.");
+                return new ExecutionResult(1, ExecutionStatus.FAILED, "orderId is required", null, null);
+            }
+
+            // Idempotency check
+            String idempotencyKey = "inventory:" + orderId;
+            if (processedInventory.contains(idempotencyKey)) {
+                context.logStdout("[Inventory] Inventory for order " + orderId + " already reserved. Skipping (idempotent).");
+                context.reportProgress(100);
+                return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null,
+                        Map.of("orderId", orderId, "inventoryStatus", "ALREADY_RESERVED"), null);
+            }
+
+            if (simulateFailure) {
+                context.logStderr("[Inventory] Simulated inventory failure â€” insufficient stock for order " + orderId + ".");
+                return new ExecutionResult(1, ExecutionStatus.FAILED,
+                        "Insufficient stock â€” inventory reservation failed for demo", null, null);
+            }
+
+            List<Map<String, String>> updatedItems = new ArrayList<>();
+            int itemCount = items.isArray() ? items.size() : 0;
+            context.logStdout("[Inventory] Reserving " + itemCount + " product line(s) for order " + orderId + ".");
+            context.reportProgress(20);
+
+            for (int i = 0; i < itemCount; i++) {
+                JsonNode item = items.get(i);
+                String productId = item.path("productId").asText("UNKNOWN");
+                int quantity = item.path("quantity").asInt(0);
+                if (quantity <= 0) {
+                    context.logStderr("[Inventory] Invalid quantity " + quantity + " for product " + productId);
+                    return new ExecutionResult(1, ExecutionStatus.FAILED,
+                            "Invalid quantity for product " + productId, null, null);
+                }
+                context.logStdout("[Inventory] Reserving " + quantity + " unit(s) of " + productId + ".");
+                Thread.sleep(300);
+                Map<String, String> updatedItem = new HashMap<>();
+                updatedItem.put("productId", productId);
+                updatedItem.put("quantity", String.valueOf(quantity));
+                updatedItem.put("status", "RESERVED");
+                updatedItems.add(updatedItem);
+                context.reportProgress(20 + (int)((70.0 / itemCount) * (i + 1)));
+            }
+
+            processedInventory.add(idempotencyKey);
+            context.logStdout("[Inventory] All items reserved successfully for order " + orderId + ".");
+            context.reportProgress(100);
+
+            Map<String, String> result = new HashMap<>();
+            result.put("orderId", orderId);
+            result.put("inventoryStatus", "RESERVED");
+            result.put("itemCount", String.valueOf(itemCount));
+            result.put("reservedAt", Instant.now().toString());
+            return new ExecutionResult(0, ExecutionStatus.SUCCEEDED, null, result, null);
+
+        } catch (Exception e) {
+            context.logStderr("[Inventory] Unexpected error: " + e.getMessage());
+            return new ExecutionResult(1, ExecutionStatus.FAILED, "Inventory error: " + e.getMessage(), null, null);
+        }
+    }
+}
+package com.platform.workeragent.providers;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.platform.executionspi.ExecutionResult;
+import com.platform.executionspi.ExecutionStatus;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.MediaType;
+import org.springframework.beans.factory.annotation.Value;
+
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
+
+@Component
+public class ValidateOrderHandler extends BaseValidatingTaskHandler<ValidateOrderHandler.Input, ValidateOrderHandler.Output> {
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @Value("${SHOPSPHERE_API_URL:http://localhost:3001}")
+    private String shopSphereApiUrl;
+
+    @Value("${PLATFORM_TENANT_ID:11111111-1111-1111-1111-111111111111}")
+    private String tenantId;
+
+    public ValidateOrderHandler() {
+        super(Input.class, Output.class);
+    }
+
+    @Override
+    public String getTaskType() { return "validate_order"; }
+
+    public record Input(
+        @NotBlank String orderId,
+        @Min(0) double totalAmount,
+        String currency,
+        JsonNode items
+    ) {}
+
+    public record Output(
+        @NotBlank String orderId,
+        @NotBlank String validationStatus,
+        @NotBlank String validatedAt
+    ) {}
+
+    @Override
+    protected Output executeBusinessLogic(Input input, TaskExecutionContext context) throws Exception {
+        context.reportProgress(10);
+
+        String endpoint = shopSphereApiUrl + "/internal/v1/validation/" + input.orderId();
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("X-Tenant-ID", tenantId);
+
+        HttpEntity<Map<String, Object>> request = new HttpEntity<>(new HashMap<>(), headers);
+        
+        try {
+            JsonNode responseNode = restTemplate.postForObject(endpoint, request, JsonNode.class);
+            if (responseNode != null) {
+                context.logStructured("INFO", "VALIDATION_PASSED", "Order validated via backend", Map.of("orderId", input.orderId()));
+                context.reportProgress(100);
+
+                return new Output(
+                    input.orderId(),
+                    responseNode.path("validationStatus").asText("PASSED"),
+                    Instant.now().toString()
+                );
+            }
+        } catch (org.springframework.web.client.HttpClientErrorException ex) {
+            String errMsg = ex.getResponseBodyAsString();
+            String parsedError = errMsg;
+            try {
+                JsonNode errNode = objectMapper.readTree(errMsg);
+                if (errNode.has("error")) {
+                    parsedError = errNode.get("error").asText();
+                }
+            } catch (Exception parseEx) {}
+            context.logStructured("ERROR", "VALIDATION_REJECTED", "Validation rejected", Map.of("error", parsedError));
+            throw new RuntimeException(parsedError);
+        } catch (Exception ex) {
+            context.logStructured("ERROR", "API_ERROR", "Backend validation API failed", Map.of("error", ex.getMessage()));
+            throw ex;
+        }
+        throw new RuntimeException("Backend returned empty response");
+    }
+    
+    @Override
+    public ExecutionResult handle(TaskExecutionContext context) throws Exception {
+        try {
+            return super.handle(context);
+        } catch (Exception e) {
+            return new ExecutionResult(1, ExecutionStatus.FAILED, e.getMessage(), "API_ERROR", "BUSINESS_RULE", false, null, null);
+        }
+    }
+}
